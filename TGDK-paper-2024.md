@@ -4,6 +4,6 @@
 
 ### A basic SPARQL query
 
-`
+```
 Placeholder
-`
+```
