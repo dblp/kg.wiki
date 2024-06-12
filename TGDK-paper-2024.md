@@ -4,7 +4,7 @@
 
 ### A basic SPARQL query
 
-```
+```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT ?title ?author ?year WHERE {
