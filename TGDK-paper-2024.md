@@ -19,18 +19,18 @@ ORDER BY DESC(?year) ASC(?title)
 
 ### A more advanced SPARQL query
 
-```
+```sparql
 Placehodler
 ```
 
 ### A federated query
 
-```
+```sparql
 Placehodler
 ```
 
 ### Querying the dblp KG for citation data
 
-```
+```sparql
 Placehodler
 ```
