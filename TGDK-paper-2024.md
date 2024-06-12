@@ -5,5 +5,23 @@
 ### A basic SPARQL query
 
 ```
-Placeholder
+Placehodler
+```
+
+### A more advanced SPARQL query
+
+```
+Placehodler
+```
+
+### A federated query
+
+```
+Placehodler
+```
+
+### Querying the dblp KG for citation data
+
+```
+Placehodler
 ```
