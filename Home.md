@@ -2,4 +2,4 @@
 
 * Knowledge Base
 * Publications
-  * [TGDK Paper 2024 Additional Resources](https://github.com/dblp/kg/wiki/Home)
+  * [TGDK Paper 2024 Additional Resources](https://github.com/dblp/kg/wiki/TGDK-paper-2024)
