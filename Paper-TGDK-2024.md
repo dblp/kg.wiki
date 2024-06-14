@@ -1,5 +1,75 @@
 # TGDK paper 2024 additional resources
 
+## Statistic Queries of Section 2.2: Key Statistics about the dblp Knowledge Graph
+
+### Count of the main dblp type entities ([run](https://sparql.dblp.org/?query=PREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0ASELECT+%3Ftype+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++VALUES+%3Ftype+%7B+dblp%3APublication+dblp%3ACreator+dblp%3ASignature+dblp%3AVersionRelation+datacite%3AIdentifier+dblp%3AStream%7D+.%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A%7D%0AGROUP+BY+%3Ftype+%0AORDER+BY+DESC%28%3Fc%29&exec=true))
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+SELECT ?type (COUNT(?subject) as ?c) WHERE {
+  VALUES ?type { dblp:Publication dblp:Creator dblp:Signature dblp:VersionRelation datacite:Identifier dblp:Stream} .
+  ?subject rdf:type ?type .
+}
+GROUP BY ?type 
+ORDER BY DESC(?c)
+```
+
+### Count of the publication subtype entities ([run](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++%3Ftype+rdfs%3AsubClassOf+dblp%3APublication+.+%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A%7D%0AGROUP+BY+%3Ftype+%0AORDER+BY+DESC%28%3Fc%29+&exec=true))
+```sparql
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?type (COUNT(?subject) as ?c) WHERE {
+  ?type rdfs:subClassOf dblp:Publication . 
+  ?subject rdf:type ?type .
+}
+GROUP BY ?type 
+ORDER BY DESC(?c) 
+```
+
+### Count of the creator subtype entities ([run](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++%3Ftype+rdfs%3AsubClassOf+dblp%3ACreator+.+%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A%7D%0AGROUP+BY+%3Ftype+%0AORDER+BY+DESC%28%3Fc%29+&exec=true))
+```sparql
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?type (COUNT(?subject) as ?c) WHERE {
+  ?type rdfs:subClassOf dblp:Creator . 
+  ?subject rdf:type ?type .
+}
+GROUP BY ?type 
+ORDER BY DESC(?c) 
+```
+
+### Count of the stream subtype entities ([run](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++%3Ftype+rdfs%3AsubClassOf+dblp%3AStream+.+%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A%7D%0AGROUP+BY+%3Ftype+%0AORDER+BY+DESC%28%3Fc%29+&exec=true))
+```sparql
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?type (COUNT(?subject) as ?c) WHERE {
+  ?type rdfs:subClassOf dblp:Stream . 
+  ?subject rdf:type ?type .
+}
+GROUP BY ?type 
+ORDER BY DESC(?c) 
+```
+
+### Count of the external identifier entities by type ([run](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0ASELECT+%3Fscheme+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++%3Fsubject+datacite%3AusesIdentifierScheme+%3Fscheme+.%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-record+%29+.+%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp+%29+.%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-stream+%29+.%0A%7D%0AGROUP+BY+%3Fscheme%0AORDER+BY+DESC%28%3Fc%29+&exec=true))
+```sparql
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+SELECT ?scheme (COUNT(?subject) as ?c) WHERE {
+  ?subject datacite:usesIdentifierScheme ?scheme .
+  FILTER (?scheme != datacite:dblp-record ) . 
+  FILTER (?scheme != datacite:dblp ) .
+  FILTER (?scheme != datacite:dblp-stream ) .
+}
+GROUP BY ?scheme
+ORDER BY DESC(?c) 
+```
+
 ## Example Queries
 
 ### A basic SPARQL query ([run](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+xsd%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT+%3Ftitle+%3Fauthor+%3Fyear+WHERE+%7B%0A++%3Fpaper+dblp%3Atitle+%3Ftitle+.%0A++%3Fpaper+dblp%3AauthoredBy+%3Fauthor_id+.%0A++%3Fauthor_id+rdfs%3Alabel+%3Fauthor+.%0A++%3Fpaper+dblp%3AyearOfPublication+%3Fyear+.%0A++FILTER+%28%3Fyear+%3C%3D+%221940%22%5E%5Exsd%3AgYear%29%0A%7D%0AORDER+BY+DESC%28%3Fyear%29+ASC%28%3Ftitle%29&exec=true))
