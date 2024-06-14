@@ -17,6 +17,8 @@ ORDER BY DESC(?c)
 ```
 
 ### Count of the publication subtype entities
+([run](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++%3Ftype+rdfs%3AsubClassOf+dblp%3APublication+.+%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A%7D%0AGROUP+BY+%3Ftype+%0AORDER+BY+DESC%28%3Fc%29+&exec=true))
+
 ```sparql
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -28,9 +30,9 @@ SELECT ?type (COUNT(?subject) as ?c) WHERE {
 GROUP BY ?type 
 ORDER BY DESC(?c) 
 ```
-([run](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++%3Ftype+rdfs%3AsubClassOf+dblp%3APublication+.+%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A%7D%0AGROUP+BY+%3Ftype+%0AORDER+BY+DESC%28%3Fc%29+&exec=true))
 
 ### Count of the creator subtype entities
+([run](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++%3Ftype+rdfs%3AsubClassOf+dblp%3ACreator+.+%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A%7D%0AGROUP+BY+%3Ftype+%0AORDER+BY+DESC%28%3Fc%29+&exec=true))
 ```sparql
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -42,9 +44,10 @@ SELECT ?type (COUNT(?subject) as ?c) WHERE {
 GROUP BY ?type 
 ORDER BY DESC(?c) 
 ```
-([run](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++%3Ftype+rdfs%3AsubClassOf+dblp%3ACreator+.+%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A%7D%0AGROUP+BY+%3Ftype+%0AORDER+BY+DESC%28%3Fc%29+&exec=true))
+
 
 ### Count of the stream subtype entities
+([run](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++%3Ftype+rdfs%3AsubClassOf+dblp%3AStream+.+%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A%7D%0AGROUP+BY+%3Ftype+%0AORDER+BY+DESC%28%3Fc%29+&exec=true))
 ```sparql
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -56,9 +59,9 @@ SELECT ?type (COUNT(?subject) as ?c) WHERE {
 GROUP BY ?type 
 ORDER BY DESC(?c) 
 ```
-([run](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++%3Ftype+rdfs%3AsubClassOf+dblp%3AStream+.+%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A%7D%0AGROUP+BY+%3Ftype+%0AORDER+BY+DESC%28%3Fc%29+&exec=true))
 
 ### Count of the external identifier entities by type
+([run](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0ASELECT+%3Fscheme+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++%3Fsubject+datacite%3AusesIdentifierScheme+%3Fscheme+.%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-record+%29+.+%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp+%29+.%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-stream+%29+.%0A%7D%0AGROUP+BY+%3Fscheme%0AORDER+BY+DESC%28%3Fc%29+&exec=true))
 ```sparql
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -73,7 +76,6 @@ SELECT ?scheme (COUNT(?subject) as ?c) WHERE {
 GROUP BY ?scheme
 ORDER BY DESC(?c) 
 ```
-([run](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0ASELECT+%3Fscheme+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++%3Fsubject+datacite%3AusesIdentifierScheme+%3Fscheme+.%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-record+%29+.+%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp+%29+.%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-stream+%29+.%0A%7D%0AGROUP+BY+%3Fscheme%0AORDER+BY+DESC%28%3Fc%29+&exec=true))
 
 ## Example Queries
 
