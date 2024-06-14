@@ -108,8 +108,20 @@ ORDER BY DESC(?year) ASC(?title)
 ### A more advanced SPARQL query
 
 ```sparql
-Placehodler
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?paper (COUNT(?signature) AS ?num_authors) (COUNT(?orcid) AS ?num_orcid)
+              (ROUND(100 * ?num_orcid / ?num_authors) AS ?perc) WHERE {
+  ?paper dblp:publishedInStream <https://dblp.org/streams/conf/stoc> .
+  ?paper dblp:yearOfEvent "2018"^^xsd:gYear .
+  ?paper dblp:hasSignature ?signature .
+  OPTIONAL { ?signature dblp:signatureOrcid ?orcid }
+}
+GROUP BY ?paper
+ORDER BY DESC(?perc)
 ```
+
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+xsd%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema%23%3E%0ASELECT+%3Fpaper+%28COUNT%28%3Fsignature%29+AS+%3Fnum_authors%29+%28COUNT%28%3Forcid%29+AS+%3Fnum_orcid%29%0A++++++++++++++%28ROUND%28100+%2A+%3Fnum_orcid+%2F+%3Fnum_authors%29+AS+%3Fperc%29+WHERE+%7B%0A++%3Fpaper+dblp%3ApublishedInStream+%3Chttps%3A%2F%2Fdblp.org%2Fstreams%2Fconf%2Fstoc%3E+.%0A++%3Fpaper+dblp%3AyearOfEvent+%222018%22%5E%5Exsd%3AgYear+.%0A++%3Fpaper+dblp%3AhasSignature+%3Fsignature+.%0A++OPTIONAL+%7B+%3Fsignature+dblp%3AsignatureOrcid+%3Forcid+%7D%0A%7D%0AGROUP+BY+%3Fpaper%0AORDER+BY+DESC%28%3Fperc%29&exec=true)
 
 ### A federated query
 
