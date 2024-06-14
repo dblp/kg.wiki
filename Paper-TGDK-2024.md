@@ -1,6 +1,7 @@
 # TGDK paper 2024 additional resources
 
-## Statistic Queries of Section 2.2: Key Statistics about the dblp Knowledge Graph
+## Statistic Queries
+The following queries are used in the TGDK Paper to create the key statistics about the dblp knowledge graph in section 2.2. 
 
 ### Count of the main dblp type entities
 ([run](https://sparql.dblp.org/?query=PREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0ASELECT+%3Ftype+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++VALUES+%3Ftype+%7B+dblp%3APublication+dblp%3ACreator+dblp%3ASignature+dblp%3AVersionRelation+datacite%3AIdentifier+dblp%3AStream%7D+.%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A%7D%0AGROUP+BY+%3Ftype+%0AORDER+BY+DESC%28%3Fc%29&exec=true))
