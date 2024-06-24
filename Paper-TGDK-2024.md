@@ -1,6 +1,6 @@
 # TGDK paper 2024 additional resources
 
-## Statistic Queries
+## Statistics Queries
 The following queries are used in the TGDK Paper to create the key statistics about the dblp knowledge graph in section 2.2. 
 
 ### Count of the main dblp type entities
