@@ -126,7 +126,21 @@ ORDER BY DESC(?perc)
 ### A federated query
 
 ```sparql
-Placehodler
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?author_dblp ?author_name ?num_papers ?location WHERE {
+  { SELECT ?author_dblp (COUNT(?paper) AS ?num_papers) WHERE {
+    ?paper dblp:authoredBy ?author_dblp .
+    ?paper dblp:publishedInStream <https://dblp.org/streams/conf/sigir> .
+  } GROUP BY ?author_dblp }
+  ?author_dblp dblp:primaryCreatorName ?author_name .
+  ?author_dblp dblp:wikidata ?person_wd .
+  SERVICE <https://qlever.cs.uni-freiburg.de/api/wikidata> {
+    ?person_wd wdt:P19 ?place_of_birth .
+    ?place_of_birth wdt:P625 ?location .
+  }
+}
+ORDER BY DESC(?num_papers)
 ```
 
 ### Querying the dblp KG for citation data
