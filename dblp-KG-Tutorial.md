@@ -1,4 +1,4 @@
-# dblp KG Tutorial
+# A guided tour through the dblp KG
 
 <img src="https://github.com/dblp/kg/blob/main/dblp-kg-sketch.png" width="557px" />
 
