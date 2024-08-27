@@ -35,7 +35,11 @@ SELECT * WHERE {
 Don't be intimidated when running into such an error. Many out-of-memory situations can be avoided by making use of the `LIMIT` statement, or by rephrasing complex queries into more efficient, equivalent queries.
 -->
 
-## Publications and Creators
+## Publications
+
+## Creators
+
+## Authorship relations
 
 The backbone of the dblp KG models the authorship relation between publications and their creators, conveniently provided by the `dblp:createdBy` property. For example, if you know the DOI of a paper, you can retrieve their authors using the following query:
 
@@ -50,7 +54,7 @@ SELECT ?author ?name WHERE {
 ```
 [Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT+%3Fauthor+%3Fname+WHERE+%7B%0A++%3Fpubl+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fpubl+dblp%3AcreatedBy+%3Fauthor+.++%0A++%3Fauthor+rdfs%3Alabel+%3Fname+.++%0A%7D&exec=true)
 
-Conversely, you can retrieve all publications created by a single creator, identified by, say, their ORCID:
+Conversely, you can retrieve all publications created by a given creator, identified by, say, their ORCID:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
@@ -64,7 +68,7 @@ ORDER BY DESC(?year)
 ```
 [Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Ftitle+%3Fyear+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fpubl+dblp%3AcreatedBy+%3Fpers+.++%0A++%3Fpubl+dblp%3Atitle+%3Ftitle+.++%0A++%3Fpubl+dblp%3AyearOfPublication+%3Fyear+.++%0A%7D%0AORDER+BY+DESC%28%3Fyear%29&exec=true)
 
-In dblp, creators may be linked to a publication either in their role as an author, or in their role as an editor. The dblp KG redundantly provides two additional sub-properties of `dblp:createdBy` in order to distinguish between those two roles if desired, namely `dblp:authoredBy` and `dblp:editedBy`. 
+In dblp, creators may be linked to a publication either in their role as an author, or in their role as an editor. The dblp KG redundantly provides two additional sub-properties of `dblp:createdBy` in order to distinguish between those two roles if desired, namely `dblp:authoredBy` and `dblp:editedBy`:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
@@ -78,6 +82,21 @@ ORDER BY ?publ ?rel
 [Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Frel+%3Fpers+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++VALUES+%3Frel+%7B+dblp%3AcreatedBy+dblp%3AauthoredBy+dblp%3AeditedBy+%7D%0A++%3Fpubl+%3Frel+%3Fpers+.++%0A%7D%0AORDER+BY+%3Fpubl+%3Frel&exec=true)
 
 ## Signatures
+
+The `dblp:createdBy` property and its sub-properties are intended for convenient use if only the simple authorship relation between publications and creators is relevant. However, in many cases, metadata about that authorship relation might be required. To this end, the dblp KG containes `dblp:Signature` entities to provide more context to this otherwise simple link. Signatures are linked to publications using the `dblp:hasSignature` property. To distinguish between the roles of an editor and an author, the two signature sub-classes `dblp:AuthorSignature` and `dblp:EditorSignature` are used:
+
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?publ ?type WHERE {
+  ?pers dblp:orcid <https://orcid.org/0000-0003-2367-0237> .
+  ?sig dblp:signatureCreator ?pers .
+  ?sig dblp:signaturePublication ?publ .
+  ?sig rdf:type ?type . 
+}
+ORDER BY ?publ ?type
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Ftype+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fsig+dblp%3AsignatureCreator+%3Fpers+.%0A++%3Fsig+dblp%3AsignaturePublication+%3Fpubl+.%0A++%3Fsig+rdf%3Atype+%3Ftype+.+%0A%7D%0AORDER+BY+%3Fpubl+%3Ftype&exec=true)
 
 ## Streams
 
