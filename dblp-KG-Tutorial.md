@@ -84,7 +84,7 @@ ORDER BY ?publ ?rel
 
 ## Signatures
 
-The `dblp:createdBy` property and its sub-properties are intended for convenient use if only the simple authorship relation between publications and creators is relevant. However, in many cases, metadata about that authorship relation might be required. To this end, the dblp KG containes `dblp:Signature` entities to provide more context to this otherwise simple link. Signatures are linked to publications using the `dblp:hasSignature` property. To distinguish between the roles of an editor and an author, the two signature sub-classes `dblp:AuthorSignature` and `dblp:EditorSignature` are used:
+The `dblp:createdBy` property and its sub-properties are intended for convenient use if only the simple authorship relation between publications and creators is relevant. However, in many cases, further metadata about that authorship relation might be required. To this end, the dblp KG containes `dblp:Signature` entities to provide more context to this otherwise simple link. Signatures are linked to publications using the `dblp:hasSignature` property. To distinguish between the roles of an editor and an author, the two signature sub-classes `dblp:AuthorSignature` and `dblp:EditorSignature` are used:
 
 ```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
