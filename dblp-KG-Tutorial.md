@@ -98,9 +98,27 @@ ORDER BY ?publ ?type
 ```
 [Run this query](https://sparql.dblp.org/?query=PREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Ftype+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fsig+dblp%3AsignatureCreator+%3Fpers+.%0A++%3Fsig+dblp%3AsignaturePublication+%3Fpubl+.%0A++%3Fsig+rdf%3Atype+%3Ftype+.+%0A%7D%0AORDER+BY+%3Fpubl+%3Ftype&exec=true)
 
+Beside linking publications and their creators, signature entities may link to an ORCID IRI that has been stated in the publication's metadata (`dblp:signatureOrcid`), and provides the relative position of a publication's creator in the complete creator list (`dblp:signatureOrdinal`). 
+
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?nr ?name ?orcid WHERE {
+  ?publ dblp:doi <https://doi.org/10.1007/978-3-540-76298-0_52> .
+  ?publ dblp:hasSignature ?sig .
+  ?sig dblp:signatureOrdinal ?nr .
+  ?sig dblp:signatureDblpName ?name .
+  OPTIONAL { ?sig dblp:signatureOrcid ?orcid . }  
+}
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fnr+%3Fname+%3Forcid+WHERE+%7B%0A++%3Fpubl+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fpubl+dblp%3AhasSignature+%3Fsig+.%0A++%3Fsig+dblp%3AsignatureOrdinal+%3Fnr+.%0A++%3Fsig+dblp%3AsignatureDblpName+%3Fname+.%0A++OPTIONAL+%7B+%3Fsig+dblp%3AsignatureOrcid+%3Forcid+.+%7D++%0A%7D&exec=true)
+
+In future iterations of the dblp KG, we aim to provide additional context via the signature entities, such as the affiliation information provided in the publication.
+
 ## Streams
 
 ## Identifiers
+
+## Version relations
 
 ## Further Reading
 
