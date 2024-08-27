@@ -10,34 +10,35 @@ Be bold: Even if your query is too demanding for our server to compute a result,
 
 > Hier eine Liste an Links zu allgemeinen SPARQL Tutorials? Welche? Selbst eines zu schreiben wäre IMO übertrieben. --MRA
 
-<!--
-SPARQL is the language used to query RDF triplestores. RDF data itself represents information in terms of "triple" statements, very much like simple "subject-predicate-object" sentences in English language. To take a sneak peek at a small number (100) of such triple statements in the dblp KG, try the following query:
-
-```sparql
-SELECT * WHERE {
-  ?subject ?predicate ?object .
-}
-LIMIT 100
-```
-[Run this query](https://sparql.dblp.org/?query=SELECT+%2A+WHERE+%7B%0A++%3Fsubject+%3Fpredicate+%3Fobject+.%0A%7D%0ALIMIT+100&exec=true)
-
-Here, `?subject ?predicate ?object` represent three variables forming a (completely general) statement. The dblp SPARQL query service stores more than a billion of triples matching that statements. Hence, we used `LIMIT 100` to limit ourselves to 100 (arbitrary) result lines.
-
-SPARQL queries can be quite resource consuming. To challenge the memory restrictions of our query service, you might try the following example to (most likely) run to an out-of-memory error:
-
-```sparql
-SELECT * WHERE {
-  ?subject ?predicate ?object .
-}
-```
-[Run this query](https://sparql.dblp.org/?query=SELECT+%2A+WHERE+%7B%0A++%3Fsubject+%3Fpredicate+%3Fobject+.%0A%7D&exec=true)
-
-Don't be intimidated when running into such an error. Many out-of-memory situations can be avoided by making use of the `LIMIT` statement, or by rephrasing complex queries into more efficient, equivalent queries.
--->
-
 ## Publications
 
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?type (COUNT(?type) AS ?count) WHERE {
+  ?subject rdf:type dblp:Publication .
+  ?subject rdf:type ?type .
+  FILTER( ?type != dblp:Publication )
+}
+GROUP BY ?type
+ORDER BY DESC(?count)
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Ftype%29+AS+%3Fcount%29+WHERE+%7B%0A++%3Fsubject+rdf%3Atype+dblp%3APublication+.%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A++FILTER%28+%3Ftype+%21%3D+dblp%3APublication+%29%0A%7D%0AGROUP+BY+%3Ftype%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
+
 ## Creators
+
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?type (COUNT(?type) AS ?count) WHERE {
+  ?subject rdf:type dblp:Creator .
+  ?subject rdf:type ?type .
+  FILTER( ?type != dblp:Creator )
+}
+GROUP BY ?type
+ORDER BY DESC(?count)
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Ftype%29+AS+%3Fcount%29+WHERE+%7B%0A++%3Fsubject+rdf%3Atype+dblp%3ACreator+.%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A++FILTER%28+%3Ftype+%21%3D+dblp%3ACreator+%29%0A%7D%0AGROUP+BY+%3Ftype%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
 
 ## Authorship relations
 
@@ -88,7 +89,7 @@ The `dblp:createdBy` property and its sub-properties are intended for convenient
 ```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dblp: <https://dblp.org/rdf/schema#>
-SELECT ?publ ?type WHERE {
+SELECT ?publ ?pers ?type WHERE {
   ?pers dblp:orcid <https://orcid.org/0000-0003-2367-0237> .
   ?sig dblp:signatureCreator ?pers .
   ?sig dblp:signaturePublication ?publ .
@@ -96,7 +97,7 @@ SELECT ?publ ?type WHERE {
 }
 ORDER BY ?publ ?type
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Ftype+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fsig+dblp%3AsignatureCreator+%3Fpers+.%0A++%3Fsig+dblp%3AsignaturePublication+%3Fpubl+.%0A++%3Fsig+rdf%3Atype+%3Ftype+.+%0A%7D%0AORDER+BY+%3Fpubl+%3Ftype&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Fpers+%3Ftype+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fsig+dblp%3AsignatureCreator+%3Fpers+.%0A++%3Fsig+dblp%3AsignaturePublication+%3Fpubl+.%0A++%3Fsig+rdf%3Atype+%3Ftype+.+%0A%7D%0AORDER+BY+%3Fpubl+%3Ftype&exec=true)
 
 Beside linking publications and their creators, signature entities may link to an ORCID IRI that has been stated in the publication's metadata (`dblp:signatureOrcid`), and provides the relative position of a publication's creator in the complete creator list (`dblp:signatureOrdinal`). 
 
