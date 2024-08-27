@@ -6,7 +6,7 @@ In this tutorial we would like to give dblp KG beginners a **guided tour** to fi
 
 Be bold: Even if your query is too demanding for our server to compute a result, you can't really break anything.
 
-## SPARQL Basics
+## SPARQL basics
 
 > Hier eine Liste an Links zu allgemeinen SPARQL Tutorials? Welche? Selbst eines zu schreiben wäre IMO übertrieben. --MRA
 
@@ -121,7 +121,7 @@ In future iterations of the dblp KG, we aim to provide additional context via th
 
 ## Version relations
 
-## Further Reading
+## Further reading
 
 * https://www.w3.org/2009/sparql/wiki/Main_Page
 * https://www.wikidata.org/wiki/Wikidata:SPARQL_tutorial
