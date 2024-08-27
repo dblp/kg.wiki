@@ -99,7 +99,7 @@ ORDER BY ?publ ?type
 ```
 [Run this query](https://sparql.dblp.org/?query=PREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Fpers+%3Ftype+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fsig+dblp%3AsignatureCreator+%3Fpers+.%0A++%3Fsig+dblp%3AsignaturePublication+%3Fpubl+.%0A++%3Fsig+rdf%3Atype+%3Ftype+.+%0A%7D%0AORDER+BY+%3Fpubl+%3Ftype&exec=true)
 
-Beside linking publications and their creators, signature entities may link to an ORCID IRI that has been stated in the publication's metadata (`dblp:signatureOrcid`), and provides the relative position of a publication's creator in the complete creator list (`dblp:signatureOrdinal`). 
+Beside linking publications and their creators, signature entities may link to an ORCID IRI that has been stated in the publication's metadata using `dblp:signatureOrcid` and provides the relative position of a publication's creator in the complete creator list using `dblp:signatureOrdinal`: 
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
