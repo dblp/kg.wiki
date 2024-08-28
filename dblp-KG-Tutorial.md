@@ -1,4 +1,4 @@
-# A guided tour through the dblp KG
+# A guided tour of the dblp KG
 
 <img src="https://github.com/dblp/kg/blob/main/dblp-kg-sketch.png" width="557px" />
 
@@ -7,6 +7,8 @@ In this tutorial we would like to give dblp KG beginners a **guided tour** to fi
 Be bold: Even if your query is too demanding for our server to compute a result, you can't really break anything.
 
 ## SPARQL basics
+
+We cannot give a general tutorial on the SPARQL query language here, but we refer the reader to the following resources to get started:
 
 > Hier eine Liste an Links zu allgemeinen SPARQL Tutorials? Welche? Selbst eines zu schreiben wäre IMO übertrieben. --MRA
 
@@ -39,6 +41,25 @@ ORDER BY DESC(?count)
 [Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Ftype%29+AS+%3Fcount%29+WHERE+%7B%0A++%3Fsubject+rdf%3Atype+dblp%3APublication+.%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A++FILTER%28+%3Ftype+%21%3D+dblp%3APublication+%29%0A%7D%0AGROUP+BY+%3Ftype%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
 
 ## Creators
+
+The authors and editors of publications in the dblp KG are realized as entities of class `dblp:Creator`.
+
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?pers ?pred ?object  WHERE {
+  ?pers dblp:orcid <https://orcid.org/0000-0003-2367-0237> .
+  ?pers ?pred ?object .  
+}
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpers+%3Fpred+%3Fobject++WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fpers+%3Fpred+%3Fobject+.++%0A%7D&exec=true)
+
+Each creator is also redundantly an entity of a sub-class of `dblp:Creator`. Most of the creator entities in dblp who model normal (human) authors and editors are entities of sub-class of `dblp:Person`. If it is known that a given creator stands for a group or a consortium we use sub-class `dblp:Group`. 
+
+A quite special method of modelling that is rather unique to dblp are creators of sub-class `dblp:AmbiguousCreator`. While the dblp team works continuously to identify and disambiguate the "true authors" behind the plain character strings given in bibliographic metadata, this work often leaves a fair number of disambiguation cases unresolved as the information at hand does not allow for a reliable decision. In this case, we assign an entity as of sub-class `dblp:AmbiguousCreator`. For all purposes, such entities are used and referenced just like normal, unambiguous creator entities, and they are linked using creator predicates in the usual way. However, when retrieved in complex queries, their ambiguous nature should be understood and results should be handled accordingly.
+
+<!-- needs an interactive query to discuss dblp:AmbiguousCreator in more detail. ~MRA  -->
+
+You can get a statistic of the different creator types used in the dblp KG with the following query:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
