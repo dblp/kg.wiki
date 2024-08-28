@@ -17,7 +17,7 @@ We cannot give a general tutorial on the SPARQL query language here, but we refe
 
 ## Publications
 
-Publications in the dblp KG are realized as entities of class `dblp:Publication`. These entities carry a number of bibliographic metadata information like `dblp:title`, `dblp:numberOfCreators`, `dblp:pagination`, `yearOfPublication`, `dblp:bibtexType`, or an URL pointing to the paper ind the web via `dblp:documentPage`. Whenever known, publications are also linked with persistently and uniquely identifying IRI's like `dblp:doi`, `dblp:isbn`, and `dblp:wikidata`. For example, if you know the DOI of a paper, you can statements about it using the following query:
+Publications in the dblp KG are realized as entities of class `dblp:Publication`. These entities carry a number of bibliographic metadata information like `dblp:title`, `dblp:numberOfCreators`, `dblp:pagination`, `yearOfPublication`, `dblp:bibtexType`, or an URL pointing to the paper ind the web via `dblp:documentPage`. Whenever known, publications are also linked with persistently and uniquely identifying IRI's like `dblp:doi`, `dblp:isbn`, and `dblp:wikidata`. For example, if you know the DOI of a paper, you can obtain the statements about it using the following query:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
@@ -154,10 +154,37 @@ In future iterations of the dblp KG, we aim to provide additional context via th
 
 ## Citations
 
-```sparql
+We do not collect and store citation information ourselves within the dblp computer science bibliography. Instead, we make use of the OpenCitations corpus released by the marvelous folks at OpenCitations.net. To this end, we link dblp publications to their OpenCitations Meta Identifier (OMID). You can obtain a full mapping from our SPARQL query service by means of the `dblp:omid` property:
 
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT * WHERE {
+  ?publ dblp:omid ?omid .
+}
 ```
-[Run this query](&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%2A+WHERE+%7B%0A++%3Fpubl+dblp%3Aomid+%3Fomid+.%0A%7D&exec=true)
+
+Using this linkage by OMID, we combined the dblp KG together with the citation references from OpenCitations in order to allow for citation analyses in our SPARQL query service. For example, if you know the DOI of a paper, you can request all papers citing it using the following query:
+
+
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+PREFIX cito: <http://purl.org/spar/cito/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?citing_omid ?citing_publ ?citing_label WHERE {
+  ?this_publ dblp:doi <https://doi.org/10.1007/978-3-540-76298-0_52> .
+  ?this_publ dblp:omid ?this_omid .
+  ?cite cito:hasCitedEntity ?this_omid .
+  ?cite cito:hasCitingEntity ?citing_omid .  
+  OPTIONAL { 
+    ?citing_publ dblp:omid ?citing_omid .
+    ?citing_publ rdfs:label ?citing_label .
+  }  
+}
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+cito%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fcito%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT+%3Fciting_omid+%3Fciting_publ+%3Fciting_label+WHERE+%7B%0A++%3Fthis_publ+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fthis_publ+dblp%3Aomid+%3Fthis_omid+.%0A++%3Fcite+cito%3AhasCitedEntity+%3Fthis_omid+.%0A++%3Fcite+cito%3AhasCitingEntity+%3Fciting_omid+.++%0A++OPTIONAL+%7B+%3Fciting_publ+dblp%3Aomid+%3Fciting_omid+.%0A++++%3Fciting_publ+rdfs%3Alabel+%3Fciting_label+.%0A+%7D++%0A%7D&exec=true)
+
+Please note that not all citing papers (identified by OMID) necessarily need to be indexed in dblp, as dblp remains to be solely focused on core computer science publications.
 
 ## Streams
 
