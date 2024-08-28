@@ -12,6 +12,19 @@ Be bold: Even if your query is too demanding for our server to compute a result,
 
 ## Publications
 
+Publications in the dblp KG are realized as entities of class `dblp:Publication`. These entities carry a number of bibliographic metadata information like `dblp:title`, `dblp:numberOfCreators`, `dblp:pagination`, `yearOfPublication`, `dblp:bibtexType`, or an URL pointing to the paper ind the web via `dblp:documentPage`. Whenever known, publications are also linked with persistently and uniquely identifying IRI's like `dblp:doi`, `dblp:isbn`, and `dblp:wikidata`. For example, if you know the DOI of a paper, you can statements about it using the following query:
+
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?publ ?pred ?object  WHERE {
+  ?publ dblp:doi <https://doi.org/10.1007/978-3-540-76298-0_52> .
+  ?publ ?pred ?object .  
+}
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Fpred+%3Fobject++WHERE+%7B%0A++%3Fpubl+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fpubl+%3Fpred+%3Fobject+.++%0A%7D&exec=true)
+
+Each publication is also redundantly an entity of a sub-class of `dblp:Publication`, according to the type classification scheme used on the dblp website. These sub-classes can be used when a more fine-grained selection of publications is required:
+
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -42,7 +55,7 @@ ORDER BY DESC(?count)
 
 ## Authorship relations
 
-The backbone of the dblp KG models the authorship relation between publications and their creators, conveniently provided by the `dblp:createdBy` property. For example, if you know the DOI of a paper, you can retrieve their authors using the following query:
+The backbone of the dblp KG models the authorship relation between publications and their creators, conveniently provided by the `dblp:createdBy` property. Using the DOI of a paper, you can retrieve its authors using the following query:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
@@ -115,11 +128,33 @@ SELECT ?nr ?name ?orcid WHERE {
 
 In future iterations of the dblp KG, we aim to provide additional context via the signature entities, such as the affiliation information provided in the publication.
 
+## Citations
+
+```sparql
+
+```
+[Run this query](&exec=true)
+
 ## Streams
+
+```sparql
+
+```
+[Run this query](&exec=true)
 
 ## Identifiers
 
+```sparql
+
+```
+[Run this query](&exec=true)
+
 ## Version relations
+
+```sparql
+
+```
+[Run this query](&exec=true)
 
 ## Further reading
 
