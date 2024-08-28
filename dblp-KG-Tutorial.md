@@ -10,7 +10,10 @@ Be bold: Even if your query is too demanding for our server to compute a result,
 
 We cannot give a general tutorial on the SPARQL query language here, but we refer the reader to the following resources to get started:
 
-> Hier eine Liste an Links zu allgemeinen SPARQL Tutorials? Welche? Selbst eines zu schreiben wäre IMO übertrieben. --MRA
+* https://cambridgesemantics.com/blog/semantic-university/learn-sparql/sparql-by-example/
+* https://www.wikidata.org/wiki/Wikidata:SPARQL_tutorial
+* https://jena.apache.org/tutorials/sparql.html
+* ...?
 
 ## Publications
 
@@ -180,5 +183,4 @@ In future iterations of the dblp KG, we aim to provide additional context via th
 ## Further reading
 
 * https://www.w3.org/2009/sparql/wiki/Main_Page
-* https://www.wikidata.org/wiki/Wikidata:SPARQL_tutorial
 * https://kgbook.org/
