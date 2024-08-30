@@ -13,7 +13,6 @@ We cannot give a general tutorial on the SPARQL query language here, but we refe
 * https://cambridgesemantics.com/blog/semantic-university/learn-sparql/sparql-by-example/
 * https://www.wikidata.org/wiki/Wikidata:SPARQL_tutorial
 * https://jena.apache.org/tutorials/sparql.html
-* ...?
 
 ## Publications
 
@@ -315,5 +314,6 @@ SELECT ?id_type ?id_scheme ?id_value  WHERE {
 
 ## Further reading
 
+* https://dblp.org/rdf/docu/
 * https://www.w3.org/2009/sparql/wiki/Main_Page
 * https://kgbook.org/
