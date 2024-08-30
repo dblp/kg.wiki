@@ -256,6 +256,8 @@ Note that if the relation between two streams is unspecified, then only the `dbl
 
 ## Identifiers
 
+We link the entities in dblp to a wide array of external identifiers. While for convenience a small selection of central, persistent IDs (like `dblp:doi`, `dblp:orcid`, or `dblp:wikidata`) have their own dedicated property in the dblp KG, we reuse the more flexible `datacite:Identifier` entities from the [DataCite Ontology](http://purl.org/spar/datacite) in order to model arbitrary external identifiers like GoogleScholar user IDs, Twitter handles, or the GND identifier. We currently list more than 30 identifier schemes in dblp:
+
 ```sparql
 PREFIX datacite: <http://purl.org/spar/datacite/>
 SELECT ?scheme (COUNT(DISTINCT ?id) as ?count) WHERE {
@@ -268,12 +270,32 @@ ORDER BY DESC(?count)
 ```
 [Run this query](https://sparql.dblp.org/?query=PREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0ASELECT+%3Fscheme+%28COUNT%28DISTINCT+%3Fid%29+as+%3Fcount%29+WHERE+%7B%0A++%3Fitem+datacite%3AhasIdentifier+%3Fid+.%0A++%3Fid+datacite%3AusesIdentifierScheme+%3Fscheme+.%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-record+%26%26+%3Fscheme+%21%3D+datacite%3Adblp%29%0A%7D%0AGROUP+BY+%3Fscheme%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
 
+Please be aware that -- other than the convenience properties like `dblp:doi` or `dblp:orcid`, which directly link to IRIs representing their ID -- the `datacite:Identifier` entities link to string literals that specify the identifier:
+
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX litre: <http://purl.org/spar/literal/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?id_type ?id_scheme ?id_value  WHERE {
+  ?pers dblp:orcid <https://orcid.org/0000-0003-2367-0237> .
+  ?pers datacite:hasIdentifier ?id .
+  ?id rdf:type ?id_type .
+  ?id datacite:usesIdentifierScheme ?id_scheme .
+  ?id litre:hasLiteralValue ?id_value .
+}
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0APREFIX+litre%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fliteral%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Fid_type+%3Fid_scheme+%3Fid_value++WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fpers+datacite%3AhasIdentifier+%3Fid+.%0A++%3Fid+rdf%3Atype+%3Fid_type+.%0A++%3Fid+datacite%3AusesIdentifierScheme+%3Fid_scheme+.%0A++%3Fid+litre%3AhasLiteralValue+%3Fid_value+.%0A%7D&exec=true)
+
+<!-- defer version relations to later when more records are available? ~~MRA
+
 ## Version relations
 
 ```sparql
 
 ```
 [Run this query](&exec=true)
+-->
 
 ## Further reading
 
