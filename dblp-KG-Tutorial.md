@@ -16,7 +16,7 @@ We cannot give a general tutorial on the SPARQL query language here, but we refe
 
 ## Publications
 
-Publications in the dblp KG are realized as entities of class `dblp:Publication`. These entities carry a number of bibliographic metadata information like `dblp:title`, `dblp:numberOfCreators`, `dblp:pagination`, `yearOfPublication`, `dblp:bibtexType`, or an URL pointing to the paper ind the web via `dblp:documentPage`. Whenever known, publications are also linked with persistently and uniquely identifying IRI's like `dblp:doi`, `dblp:isbn`, and `dblp:wikidata`. For example, if you know the DOI of a paper, you can obtain the statements about it using the following query:
+Publications in the dblp KG are realized as entities of class `dblp:Publication`. These entities carry a number of bibliographic metadata information like `dblp:title`, `dblp:numberOfCreators`, `dblp:pagination`, `yearOfPublication`, `dblp:bibtexType`, or an URL pointing to the paper in the web via `dblp:documentPage`. Whenever known, publications are also linked with persistently and uniquely identifying IRI's like `dblp:doi`, `dblp:isbn`, and `dblp:wikidata`. For example, if you know the DOI of a paper, you can obtain the statements about it using the following query:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
@@ -120,7 +120,7 @@ ORDER BY ?publ ?rel
 
 ## Signatures
 
-The `dblp:createdBy` property and its sub-properties are intended for convenient use if only the simple authorship relation between publications and creators is relevant. However, in many cases, further metadata about that authorship relation might be required. To this end, the dblp KG containes `dblp:Signature` entities to provide more context to this otherwise simple link. Signatures are linked to publications using the `dblp:hasSignature` property. To distinguish between the roles of an editor and an author, the two signature sub-classes `dblp:AuthorSignature` and `dblp:EditorSignature` are used:
+The `dblp:createdBy` property and its sub-properties are intended for convenient use if only the simple authorship relation between publications and creators is relevant. However, in many cases, further metadata about that authorship relation might be required. To this end, the dblp KG contains `dblp:Signature` entities to provide more context to this otherwise simple link. Signatures are linked to publications using the `dblp:hasSignature` property. To distinguish between the roles of an editor and an author, the two signature sub-classes `dblp:AuthorSignature` and `dblp:EditorSignature` are used:
 
 ```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -162,7 +162,7 @@ PREFIX cito: <http://purl.org/spar/cito/>
 SELECT ?citation ?citing_omid ?cited_omid ?citation_date ?citation_timespan WHERE {
   BIND(<https://w3id.org/oc/index/ci/06503267503-06703780559> as ?citation)
   ?citation cito:hasCitingEntity ?citing_omid .
-  ?citation ?cited_omid .
+  ?citation cito:hasCitedEntity ?cited_omid .
   OPTIONAL { ?citation cito:hasCitationCreationDate ?citation_date . }
   OPTIONAL { ?citation cito:hasCitationTimeSpan ?citation_timespan . } 
 }
@@ -198,7 +198,7 @@ SELECT ?citing_omid ?citing_publ ?citing_label WHERE {
 ```
 [Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+cito%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fcito%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT+%3Fciting_omid+%3Fciting_publ+%3Fciting_label+WHERE+%7B%0A++%3Fthis_publ+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fthis_publ+dblp%3Aomid+%3Fthis_omid+.%0A++%3Fcite+cito%3AhasCitedEntity+%3Fthis_omid+.%0A++%3Fcite+cito%3AhasCitingEntity+%3Fciting_omid+.++%0A++OPTIONAL+%7B+%3Fciting_publ+dblp%3Aomid+%3Fciting_omid+.%0A++++%3Fciting_publ+rdfs%3Alabel+%3Fciting_label+.%0A+%7D++%0A%7D&exec=true)
 
-Please note that not all citing papers (identified by OMID) necessarily need to be indexed in dblp, as dblp remains to be solely focused on core computer science publications.
+Please note that not all citing papers (identified by an OMID) necessarily need to be indexed in dblp, as dblp remains to be solely focused on core computer science publications.
 
 ## Streams
 
