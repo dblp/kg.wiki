@@ -154,17 +154,33 @@ In future iterations of the dblp KG, we aim to provide additional context via th
 
 ## Citations
 
-We do not collect and store citation information ourselves within the dblp computer science bibliography. Instead, we make use of the OpenCitations corpus released by the marvelous folks at OpenCitations.net. To this end, we link dblp publications to their OpenCitations Meta Identifier (OMID). You can obtain a full mapping from our SPARQL query service by means of the `dblp:omid` property:
+We do not collect and store citation information ourselves within the dblp computer science bibliography. Instead, we make use of the open citation data released by the marvelous folks at [OpenCitations](https://opencitations.net). Please be aware that while OpenCitations may be the best open collection of citation data available, it is still incomplete and numerous citation links may not be openly available. However, the corpus is making steady [progress to match the data provided by commercial services](https://opencitations.hypotheses.org/1420).
+
+The OpenCitations data model uses `cito:Citation` entities from the [Citation Typing Ontology (CiTO)](http://purl.org/spar/cito) to represent a citation link. Each citation entity links both citing and a cited document using `cito:hasCitingEntity` and `cito:hasCitedEntity`. Those documents are identifies by their OpenCitations Meta Identifier (OMID). A citation may also optionally provide a date for the citation (`cito:hasCitationCreationDate`) and the time that has passed between publications and citation of the cited document. E.g., the following query retrieves the data for a single citation link from a known citation IRI:
+
+```sparql
+PREFIX cito: <http://purl.org/spar/cito/>
+SELECT ?citation ?citing_omid ?cited_omid ?citation_date ?citation_timespan WHERE {
+  BIND(<https://w3id.org/oc/index/ci/06503267503-06703780559> as ?citation)
+  ?citation cito:hasCitingEntity ?citing_omid .
+  ?citation ?cited_omid .
+  OPTIONAL { ?citation cito:hasCitationCreationDate ?citation_date . }
+  OPTIONAL { ?citation cito:hasCitationTimeSpan ?citation_timespan . } 
+}
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+cito%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fcito%2F%3E%0ASELECT+%3Fcitation+%3Fciting_omid+%3Fcited_omid+%3Fcitation_date+%3Fcitation_timespan+WHERE+%7B%0A++BIND%28%3Chttps%3A%2F%2Fw3id.org%2Foc%2Findex%2Fci%2F06503267503-06703780559%3E+as+%3Fcitation%29%0A++%3Fcitation+cito%3AhasCitingEntity+%3Fciting_omid+.%0A++%3Fcitation+cito%3AhasCitedEntity+%3Fcited_omid+.%0A++OPTIONAL+%7B+%3Fcitation+cito%3AhasCitationCreationDate+%3Fcitation_date+.+%7D%0A++OPTIONAL+%7B+%3Fcitation+cito%3AhasCitationTimeSpan+%3Fcitation_timespan+.+%7D+%0A%7D&exec=true)
+
+To allow for combined queries of dblp metadata and OpenCitations citation data, we link dblp publications to their OMID. You can obtain a full mapping from our SPARQL query service by means of the `dblp:omid` property:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
 SELECT * WHERE {
-  ?publ dblp:omid ?omid .
+  ?dblp dblp:omid ?omid .
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%2A+WHERE+%7B%0A++%3Fpubl+dblp%3Aomid+%3Fomid+.%0A%7D&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%2A+WHERE+%7B%0A++%3Fdblp+dblp%3Aomid+%3Fomid+.%0A%7D&exec=true)
 
-Using this linkage by OMID, we combined the dblp KG together with the citation references from OpenCitations in order to allow for citation analyses in our SPARQL query service. For example, if you know the DOI of a paper, you can request all papers citing it using the following query:
+Using this linkage by OMID, you may perform citation analyses using our SPARQL query service. For example, if you know the DOI of a paper, you can request all papers citing it using the following query:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
