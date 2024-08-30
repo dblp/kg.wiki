@@ -166,7 +166,6 @@ SELECT * WHERE {
 
 Using this linkage by OMID, we combined the dblp KG together with the citation references from OpenCitations in order to allow for citation analyses in our SPARQL query service. For example, if you know the DOI of a paper, you can request all papers citing it using the following query:
 
-
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
 PREFIX cito: <http://purl.org/spar/cito/>
@@ -188,6 +187,19 @@ Please note that not all citing papers (identified by OMID) necessarily need to 
 
 ## Streams
 
+In dblp, we use the term "stream" to refer to any journal, conference series, book series, or repository that acts as a regular source for publications. Such streams are modeled in the dblp KG as entities of class `dblp:Stream`. Streams carry metadata like alias and former tiles using `dblp:streamTitle`, or point to a stream's homepage via `dblp:webpage`. Stream entities are linked with persistently and uniquely identifying IRI's like `dblp:issn` and `dblp:wikidata`. For example, if you know the Wikidata Q of a stream, you can obtain its statements using the following query:
+
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?stream ?pred ?object WHERE {
+  ?stream dblp:wikidata <http://www.wikidata.org/entity/Q6053150> .
+  ?stream ?pred ?object .  
+}
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fstream+%3Fpred+%3Fobject+WHERE+%7B%0A++%3Fstream+dblp%3Awikidata+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2FQ6053150%3E+.%0A++%3Fstream+%3Fpred+%3Fobject+.++%0A%7D%0A&exec=true)
+
+Each stream is also redundantly an entity of a sub-class of `dblp:Stream`. In particular, `dblp:Journal` models periodically published journals, `dblp:Conference` models conference or workshop series, and `dblp:Series` models series of published volumes like monograph series and proceedings series. Only very recently, we expanded the dblp data model also to include the fourth, new sub-class `dblp:Repository` for sources of research data and artifacts. These sub-classes can be used when a selection of, say, "only journals" or "only conferences" is desired:
+
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -200,6 +212,47 @@ GROUP BY ?type
 ORDER BY DESC(?count)
 ```
 [Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Ftype%29+AS+%3Fcount%29+WHERE+%7B%0A++%3Fsubject+rdf%3Atype+dblp%3AStream+.%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A++FILTER%28+%3Ftype+%21%3D+dblp%3AStream+%29%0A%7D%0AGROUP+BY+%3Ftype%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
+
+Publications are linked to the streams they appeared in using the property `dblp:publishedInStream`. A single publication might be linked to multiple streams in that way. For example, a conference paper might be linked to both the stream of its conference event series as well as the stream of the book series that publishes the conference proceedings. As another example, a paper might be published in a joint proceedings volume of two or more conference series and, hence, be linked to two conference streams, as the following query shows:
+
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?publ ?stream  WHERE {
+  ?publ dblp:doi <https://doi.org/10.1007/978-3-540-76298-0_52> .
+  ?publ dblp:publishedInStream ?stream .  
+}
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Fstream++WHERE+%7B%0A++%3Fpubl+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fpubl+dblp%3ApublishedInStream+%3Fstream+.++%0A%7D&exec=true)
+
+## Stream relations
+
+We aim to model relationships between streams using the `dblp:relatedStream` property.
+
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?stream ?other_stream WHERE {
+  ?stream dblp:wikidata <http://www.wikidata.org/entity/Q6053150> .
+  ?stream dblp:relatedStream ?other_stream .  
+}
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fstream+%3Fother_stream+WHERE+%7B%0A++%3Fstream+dblp%3Awikidata+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2FQ6053150%3E+.%0A++%3Fstream+dblp%3ArelatedStream+%3Fother_stream+.++%0A%7D&exec=true)
+
+Again, we redundantly use sub-properties of `dblp:relatedStream` to model hierarchical relations (`dblp:subStream` and `dblp:superStream`) in cases of streams that take place or are published as part of another stream, and temporal relations (`dblp:predeccessorStream` and `dblp:successorStream`) in cases where streams merge with or are replaced by another stream:
+
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?relation (COUNT(?relation) AS ?count) WHERE {
+  VALUES ?relation { dblp:subStream dblp:superStream dblp:predeccessorStream dblp:successorStream } .
+  ?subject rdf:type dblp:Stream .
+  ?subject ?relation ?object .
+}
+GROUP BY ?relation
+ORDER BY DESC(?count)
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Frelation+%28COUNT%28%3Frelation%29+AS+%3Fcount%29+WHERE+%7B%0A++VALUES+%3Frelation+%7B+dblp%3AsubStream+dblp%3AsuperStream+dblp%3ApredeccessorStream+dblp%3AsuccessorStream+%7D+.%0A++%3Fsubject+rdf%3Atype+dblp%3AStream+.%0A++%3Fsubject+%3Frelation+%3Fobject+.%0A%7D%0AGROUP+BY+%3Frelation%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
+
+Note that if the relation between two streams is unspecified, then only the `dblp:relatedStream` property is used.
 
 ## Identifiers
 
