@@ -45,7 +45,7 @@ ORDER BY DESC(?count)
 
 ## Creators
 
-The authors and editors of publications in the dblp KG are realized as entities of class `dblp:Creator`.
+The authors and editors of publications in the dblp KG are realized as entities of class `dblp:Creator`. Creator entities carry metadata such as all alias names via `dblp:creatorName` or point to an academic homepage via `dblp:homepage`. Whenever known, creators are linked with persistently and uniquely identifying IRI's like `dblp:orcid` and `dblp:wikidata`. For example, if you know the ORCID of a creator, you can obtain its statements using the following query:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
@@ -189,16 +189,31 @@ Please note that not all citing papers (identified by OMID) necessarily need to 
 ## Streams
 
 ```sparql
-
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?type (COUNT(?type) AS ?count) WHERE {
+  ?subject rdf:type dblp:Stream .
+  ?subject rdf:type ?type .
+  FILTER( ?type != dblp:Stream )
+}
+GROUP BY ?type
+ORDER BY DESC(?count)
 ```
-[Run this query](&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Ftype%29+AS+%3Fcount%29+WHERE+%7B%0A++%3Fsubject+rdf%3Atype+dblp%3AStream+.%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A++FILTER%28+%3Ftype+%21%3D+dblp%3AStream+%29%0A%7D%0AGROUP+BY+%3Ftype%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
 
 ## Identifiers
 
 ```sparql
-
+PREFIX datacite: <http://purl.org/spar/datacite/>
+SELECT ?scheme (COUNT(DISTINCT ?id) as ?count) WHERE {
+  ?item datacite:hasIdentifier ?id .
+  ?id datacite:usesIdentifierScheme ?scheme .
+  FILTER (?scheme != datacite:dblp-record && ?scheme != datacite:dblp)
+}
+GROUP BY ?scheme
+ORDER BY DESC(?count)
 ```
-[Run this query](&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0ASELECT+%3Fscheme+%28COUNT%28DISTINCT+%3Fid%29+as+%3Fcount%29+WHERE+%7B%0A++%3Fitem+datacite%3AhasIdentifier+%3Fid+.%0A++%3Fid+datacite%3AusesIdentifierScheme+%3Fscheme+.%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-record+%26%26+%3Fscheme+%21%3D+datacite%3Adblp%29%0A%7D%0AGROUP+BY+%3Fscheme%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
 
 ## Version relations
 
