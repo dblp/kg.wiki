@@ -2,13 +2,13 @@
 
 <img src="https://github.com/dblp/kg/blob/main/dblp-kg-sketch.png" width="557px" />
 
-In this tutorial we would like to give dblp KG beginners a **guided tour** to find out what kind of data can be found in the knowledge graph. We encourage you to run the examples below, modify them to your liking on our live query server and try to develop your own queries. We are convinced that the best way to learn how to query a new knowledge graph is to start right away and play with it.
+With this tutorial we would like to give dblp KG beginners a "guided tour" to help them find out what kind of data can be found in the knowledge graph. We encourage you to run the examples below, modify them to your liking on our live query server and try to develop your own queries. We are convinced that the best way to learn how to query a new knowledge graph is to get right into it and play with it.
 
-Be bold: Even if your query is too demanding for our server to compute a result, you can't really break anything.
+Be bold! Even if your query is too demanding for our server to compute a result, you can't really break anything.
 
 ## SPARQL basics
 
-We cannot give a general tutorial on the SPARQL query language here, but we refer the reader to the following resources to get started:
+We cannot provide a general tutorial on the SPARQL query language here, but we refer the reader to the following resources to get started:
 
 * https://cambridgesemantics.com/blog/semantic-university/learn-sparql/sparql-by-example/
 * https://www.wikidata.org/wiki/Wikidata:SPARQL_tutorial
@@ -16,7 +16,7 @@ We cannot give a general tutorial on the SPARQL query language here, but we refe
 
 ## Publications
 
-Publications in the dblp KG are realized as entities of class `dblp:Publication`. These entities carry a number of bibliographic metadata information like `dblp:title`, `dblp:numberOfCreators`, `dblp:pagination`, `yearOfPublication`, `dblp:bibtexType`, or an URL pointing to the paper in the web via `dblp:documentPage`. Whenever known, publications are also linked with persistently and uniquely identifying IRI's like `dblp:doi`, `dblp:isbn`, and `dblp:wikidata`. For example, if you know the DOI of a paper, you can obtain the statements about it using the following query:
+Publications in the dblp KG are realized as entities of class `dblp:Publication`. These entities carry a number of bibliographic metadata items like `dblp:title`, `dblp:numberOfCreators`, `dblp:pagination`, `yearOfPublication`, `dblp:bibtexType`, or a URL pointing to the paper in the web via `dblp:documentPage`. Whenever known, publications are also linked with persistently and uniquely identifying IRI's like `dblp:doi`, `dblp:isbn`, and `dblp:wikidata`. For example, if you know the DOI of a paper, you can obtain the statements about it using the following query:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
@@ -55,9 +55,9 @@ SELECT ?pers ?pred ?object  WHERE {
 ```
 [Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpers+%3Fpred+%3Fobject++WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fpers+%3Fpred+%3Fobject+.++%0A%7D&exec=true)
 
-Each creator is also redundantly an entity of a sub-class of `dblp:Creator`. Most of the creator entities in dblp who model normal (human) authors and editors are entities of sub-class of `dblp:Person`. If it is known that a given creator stands for a group or a consortium we use sub-class `dblp:Group`. 
+Each creator is also redundantly an entity of a sub-class of `dblp:Creator`. Most of the creator entities in dblp which model normal (human) authors and editors are entities of sub-class `dblp:Person`. If it is known that a given creator stands for a group or a consortium, we use sub-class `dblp:Group`. 
 
-A quite special method of modelling that is rather unique to dblp are creators of sub-class `dblp:AmbiguousCreator`. While the dblp team works continuously to identify and disambiguate the "true authors" behind the plain character strings given in bibliographic metadata, this work often leaves a fair number of disambiguation cases unresolved as the information at hand does not allow for a reliable decision. In this case, we assign an entity as of sub-class `dblp:AmbiguousCreator`. For all purposes, such entities are used and referenced just like normal, unambiguous creator entities, and they are linked using creator predicates in the usual way. However, when retrieved in complex queries, their ambiguous nature should be understood and results should be handled accordingly.
+Creator entities that are rather unique to dblp's modelling are creators of sub-class `dblp:AmbiguousCreator`. While the dblp team works continuously to identify and disambiguate the "true authors" behind the plain character strings given in bibliographic metadata, this work often leaves a fair number of disambiguation cases unresolved, as the information at hand does not allow for a reliable decision. In this case, we assign an entity as of sub-class `dblp:AmbiguousCreator`. For all intents and purposes, such entities are used and referenced just like normal unambiguous creator entities, and they are linked using creator predicates in the usual way. However, when retrieved in complex queries, their ambiguous nature should be understood and results should be handled accordingly.
 
 <!-- needs an interactive query to discuss dblp:AmbiguousCreator in more detail. ~MRA  -->
 
@@ -78,7 +78,7 @@ ORDER BY DESC(?count)
 
 ## Authorship relations
 
-The backbone of the dblp KG models the authorship relation between publications and their creators, conveniently provided by the `dblp:createdBy` property. Using the DOI of a paper, you can retrieve its authors using the following query:
+The modelling of the authorship relation between publications and their creators is the backbone of the dblp KG and it is conveniently provided by the `dblp:createdBy` property. Using the DOI of a paper, you can retrieve its authors using the following query:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
@@ -105,7 +105,7 @@ ORDER BY DESC(?year)
 ```
 [Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Ftitle+%3Fyear+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fpubl+dblp%3AcreatedBy+%3Fpers+.++%0A++%3Fpubl+dblp%3Atitle+%3Ftitle+.++%0A++%3Fpubl+dblp%3AyearOfPublication+%3Fyear+.++%0A%7D%0AORDER+BY+DESC%28%3Fyear%29&exec=true)
 
-In dblp, creators may be linked to a publication either in their role as an author, or in their role as an editor. The dblp KG redundantly provides two additional sub-properties of `dblp:createdBy` in order to distinguish between those two roles if desired, namely `dblp:authoredBy` and `dblp:editedBy`:
+In dblp, creators may be linked to a publication either in their role as an author, or in their role as an editor. The dblp KG redundantly provides two additional sub-properties of `dblp:createdBy` in order to distinguish between those two roles, if desired, namely `dblp:authoredBy` and `dblp:editedBy`:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
@@ -135,7 +135,7 @@ ORDER BY ?publ ?type
 ```
 [Run this query](https://sparql.dblp.org/?query=PREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Fpers+%3Ftype+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fsig+dblp%3AsignatureCreator+%3Fpers+.%0A++%3Fsig+dblp%3AsignaturePublication+%3Fpubl+.%0A++%3Fsig+rdf%3Atype+%3Ftype+.+%0A%7D%0AORDER+BY+%3Fpubl+%3Ftype&exec=true)
 
-Beside linking publications and their creators, signature entities may link to an ORCID IRI that has been stated in the publication's metadata using `dblp:signatureOrcid` and provides the relative position of a publication's creator in the complete creator list using `dblp:signatureOrdinal`: 
+Besides linking publications and their creators, signature entities may link to an ORCID IRI that has been stated in the publication's metadata using `dblp:signatureOrcid` and provides the relative position of a publication's creator in the complete creator list using `dblp:signatureOrdinal`: 
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
@@ -155,7 +155,7 @@ In future iterations of the dblp KG, we aim to provide additional context via th
 
 We do not collect and store citation information ourselves within the dblp computer science bibliography. Instead, we make use of the open citation data released by the marvelous folks at [OpenCitations](https://opencitations.net). Please be aware that while OpenCitations may be the best open collection of citation data available, it is still incomplete and numerous citation links may not be openly available. However, the corpus is making steady [progress to match the data provided by commercial services](https://opencitations.hypotheses.org/1420).
 
-The OpenCitations data model uses `cito:Citation` entities from the [Citation Typing Ontology (CiTO)](http://purl.org/spar/cito) to represent a citation link. Each citation entity links both citing and a cited document using `cito:hasCitingEntity` and `cito:hasCitedEntity`. Those documents are identifies by their OpenCitations Meta Identifier (OMID). A citation may also optionally provide a date for the citation (`cito:hasCitationCreationDate`) and the time that has passed between publications and citation of the cited document. E.g., the following query retrieves the data for a single citation link from a known citation IRI:
+The OpenCitations data model uses `cito:Citation` entities from the [Citation Typing Ontology (CiTO)](http://purl.org/spar/cito) to represent a citation link. Each citation entity links both citing and a cited document using `cito:hasCitingEntity` and `cito:hasCitedEntity`. Those documents are identifies by their OpenCitations Meta Identifier (OMID). A citation may also optionally provide a date for the citation (`cito:hasCitationCreationDate`) and the time that has passed between publications and citation of the cited document. For example, the following query retrieves the data for a single citation link from a known citation IRI:
 
 ```sparql
 PREFIX cito: <http://purl.org/spar/cito/>
@@ -179,7 +179,7 @@ SELECT * WHERE {
 ```
 [Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%2A+WHERE+%7B%0A++%3Fdblp+dblp%3Aomid+%3Fomid+.%0A%7D&exec=true)
 
-Using this linkage by OMID, you may perform citation analyses using our SPARQL query service. For example, if you know the DOI of a paper, you can request all papers citing it using the following query:
+Using this linkage provided by OMID, you may perform citation analyses using our SPARQL query service. For example, if you know the DOI of a paper, you can request all papers citing it using the following query:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
@@ -198,7 +198,7 @@ SELECT ?citing_omid ?citing_publ ?citing_label WHERE {
 ```
 [Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+cito%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fcito%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT+%3Fciting_omid+%3Fciting_publ+%3Fciting_label+WHERE+%7B%0A++%3Fthis_publ+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fthis_publ+dblp%3Aomid+%3Fthis_omid+.%0A++%3Fcite+cito%3AhasCitedEntity+%3Fthis_omid+.%0A++%3Fcite+cito%3AhasCitingEntity+%3Fciting_omid+.++%0A++OPTIONAL+%7B+%3Fciting_publ+dblp%3Aomid+%3Fciting_omid+.%0A++++%3Fciting_publ+rdfs%3Alabel+%3Fciting_label+.%0A+%7D++%0A%7D&exec=true)
 
-Please note that not all citing papers (identified by an OMID) necessarily need to be indexed in dblp, as dblp remains to be solely focused on core computer science publications.
+Please note that not all citing or cited papers (identified by an OMID) necessarily need to be indexed in dblp, as dblp remains solely focused on core computer science publications.
 
 ## Streams
 
@@ -213,7 +213,7 @@ SELECT ?stream ?pred ?object WHERE {
 ```
 [Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fstream+%3Fpred+%3Fobject+WHERE+%7B%0A++%3Fstream+dblp%3Awikidata+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2FQ6053150%3E+.%0A++%3Fstream+%3Fpred+%3Fobject+.++%0A%7D%0A&exec=true)
 
-Each stream is also redundantly an entity of a sub-class of `dblp:Stream`. In particular, `dblp:Journal` models periodically published journals, `dblp:Conference` models conference or workshop series, and `dblp:Series` models series of published volumes like monograph series and proceedings series. Only very recently, we expanded the dblp data model also to include the fourth, new sub-class `dblp:Repository` for sources of research data and artifacts. These sub-classes can be used when a selection of, say, "only journals" or "only conferences" is desired:
+Each stream is also redundantly an entity of a sub-class of `dblp:Stream`. Specifically, `dblp:Journal` models periodically published journals, `dblp:Conference` models conference or workshop series, and `dblp:Series` models series of published volumes like monograph series and proceedings series. Only very recently, we expanded the dblp data model to also include the fourth, new sub-class `dblp:Repository` for sources of research data and artifacts. These sub-classes can be used when a selection of, say, "only journals" or "only conferences" is desired:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
@@ -271,7 +271,7 @@ Note that if the relation between two streams is unspecified, then only the `dbl
 
 ## Identifiers
 
-We link the entities in dblp to a wide array of external identifiers. While for convenience a small selection of central, persistent IDs (like `dblp:doi`, `dblp:orcid`, or `dblp:wikidata`) have their own dedicated property in the dblp KG, we reuse the more flexible `datacite:Identifier` entities from the [DataCite Ontology](http://purl.org/spar/datacite) in order to model arbitrary external identifiers like GoogleScholar user IDs, Twitter handles, or the GND identifier. We currently list more than 30 identifier schemes in dblp:
+We link the entities in dblp to a wide array of external identifiers. While for convenience sake a small selection of central, persistent IDs (like `dblp:doi`, `dblp:orcid`, or `dblp:wikidata`) have their own dedicated property in the dblp KG, we reuse the more flexible `datacite:Identifier` entities from the [DataCite Ontology](http://purl.org/spar/datacite) in order to model arbitrary external identifiers like GoogleScholar user IDs, Twitter handles, or GND identifiers. We currently list more than 30 identifier schemes in dblp:
 
 ```sparql
 PREFIX datacite: <http://purl.org/spar/datacite/>
