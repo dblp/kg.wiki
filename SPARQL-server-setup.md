@@ -60,7 +60,7 @@ TEXT_DESCRIPTION  = All literals, search with FILTER KEYWORDS(?text, "...")
 
 [index]
 INPUT_FILES     = *.ttl.gz
-CAT_INPUT_FILES = zcat ${INPUT_FILES}
+CAT_INPUT_FILES = zcat -f dblp.prefix-definitions ${INPUT_FILES}
 SETTINGS_JSON   = { "ascii-prefixes-only": false, "num-triples-per-batch": 1000000 }
 TEXT_INDEX      = from_literals
 
