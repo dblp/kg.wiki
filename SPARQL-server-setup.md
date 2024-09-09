@@ -54,12 +54,12 @@ Then we need to create a configuration file for qlever. Plese copy the following
 [data]
 NAME              = dblp
 GET_DATA_URL      = https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar
-GET_DATA_CMD      = curl -LO -C - ${GET_DATA_URL}
+GET_DATA_CMD      = curl -LO -C - ${GET_DATA_URL}; tar -xf dblp_KG_with_associated_data.tar;
 DESCRIPTION       = DBLP computer science bibliography, data from ${GET_DATA_URL}
 TEXT_DESCRIPTION  = All literals, search with FILTER KEYWORDS(?text, "...")
 
 [index]
-INPUT_FILES     = dblp.ttl.gz
+INPUT_FILES     = *.ttl.gz
 CAT_INPUT_FILES = zcat ${INPUT_FILES}
 SETTINGS_JSON   = { "ascii-prefixes-only": false, "num-triples-per-batch": 1000000 }
 TEXT_INDEX      = from_literals
