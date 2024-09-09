@@ -1,6 +1,6 @@
 # Running a local SPARQL server with the DBLP dataset by using qlever
 
-We provide a step-by-step tutorial on how to run your own SPARQL server on a linux machine. Therefore we assume that you are the ```root```-user of the system.
+We provide a step-by-step tutorial on how to run your own SPARQL server on a linux machine. Therefore we assume that you are the ```root```-user of the system. The dataset used in this tutorial is the dataset from the server [https://sparql.dblp.org/](https://sparql.dblp.org/), which can be found at [https://sparql.dblp.org/download/](https://sparql.dblp.org/download/).
 
 
 ## System requirements
@@ -78,7 +78,7 @@ IMAGE  = docker.io/adfreiburg/qlever:latest
 UI_CONFIG = dblp
 ```
 
-This creates a ```Qleverfile``` in the current directory, which has all the information on how to get the dataset and build the index for the dataset and so on. Next we need to fetch the data and build the index by running the following commands:
+This ```Qleverfile``` contains all the information on how to obtain the dataset and the configuration for qlever. Next we need to fetch the data and build the index by running the following commands:
 
 ```
 qlever get-data
