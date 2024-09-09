@@ -19,13 +19,14 @@ In order to run your own SPARQL enpoint, you need the following software:
 
 - python3
 - pip
-- curl
 - docker
+- curl
+- tar
 
 On Ubuntu, you can install these by running the following command:
 
 ```
-apt install python3 python3-pip docker.io curl
+apt install python3 python3-pip docker.io curl tar
 ```
 
 
