@@ -34,7 +34,7 @@ apt install python3 python3-pip docker.io curl
 We next need to install the qlever control script by installing the package ```qlever``` via pip:
 
 ```
-pip install qlever
+pip3 install qlever
 ```
 
 
@@ -47,10 +47,34 @@ mkdir ~/sparql-dblp
 cd ~/sparql-dblp
 ```
 
-Then we need to create a configuration file for qlever. Qlever comes with an example file for the DBLP dataset preconfigured, so we can simply use that by running:
+Then we need to create a configuration file for qlever. Plese copy the following code into a file named `Qleverfile` in the current directory and change the `ACCESS_TOKEN` to some random string:
 
 ```
-qlever setup-config dblp
+[data]
+NAME              = dblp
+GET_DATA_URL      = https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar
+GET_DATA_CMD      = curl -LO -C - ${GET_DATA_URL}
+DESCRIPTION       = DBLP computer science bibliography, data from ${GET_DATA_URL}
+TEXT_DESCRIPTION  = All literals, search with FILTER KEYWORDS(?text, "...")
+
+[index]
+INPUT_FILES     = dblp.ttl.gz
+CAT_INPUT_FILES = zcat ${INPUT_FILES}
+SETTINGS_JSON   = { "ascii-prefixes-only": false, "num-triples-per-batch": 1000000 }
+TEXT_INDEX      = from_literals
+
+[server]
+PORT               = 7015
+ACCESS_TOKEN       = SomeAccessToken
+MEMORY_FOR_QUERIES = 30G
+CACHE_MAX_SIZE     = 5G
+
+[runtime]
+SYSTEM = docker
+IMAGE  = docker.io/adfreiburg/qlever:latest
+
+[ui]
+UI_CONFIG = dblp
 ```
 
 This creates a ```Qleverfile``` in the current directory, which has all the information on how to get the dataset and build the index for the dataset and so on. Next we need to fetch the data and build the index by running the following commands:
