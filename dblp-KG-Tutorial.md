@@ -173,32 +173,36 @@ To allow for combined queries of dblp metadata and OpenCitations citation data, 
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
+PREFIX schema: <https://schema.org/>
 SELECT * WHERE {
   ?dblp dblp:omid ?omid .
+  OPTIONAL { ?omid schema:url ?url . }
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%2A+WHERE+%7B%0A++%3Fdblp+dblp%3Aomid+%3Fomid+.%0A%7D&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+schema%3A+%3Chttps%3A%2F%2Fschema.org%2F%3E%0ASELECT+%2A+WHERE+%7B%0A++%3Fdblp+dblp%3Aomid+%3Fomid+.%0A++OPTIONAL+%7B+%3Fomid+schema%3Aurl+%3Furl+.+%7D%0A%7D&exec=true)
 
-Using this linkage provided by OMID, you may perform citation analyses using our SPARQL query service. For example, if you know the DOI of a paper, you can request all papers citing it using the following query:
+Please note that not all citing or cited papers (identified by an OMID) necessarily need to be indexed in dblp, as dblp remains solely focused on core computer science publications. Whenever possible, however, we try to specify an outgoing URL to the document using the `schema:url` property.
+
+Using the linkage provided by OMID, you may perform citation analyses using our SPARQL query service. For example, if you know the DOI of a paper, you can request all papers citing it using the following query:
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
 PREFIX cito: <http://purl.org/spar/cito/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT ?citing_omid ?citing_publ ?citing_label WHERE {
+PREFIX schema: <https://schema.org/>
+SELECT ?citing_omid ?citing_publ ?citing_label ?citing_url WHERE {
   ?this_publ dblp:doi <https://doi.org/10.1007/978-3-540-76298-0_52> .
   ?this_publ dblp:omid ?this_omid .
   ?cite cito:hasCitedEntity ?this_omid .
   ?cite cito:hasCitingEntity ?citing_omid .  
-  OPTIONAL { 
+  OPTIONAL {
     ?citing_publ dblp:omid ?citing_omid .
     ?citing_publ rdfs:label ?citing_label .
-  }  
+  }
+  OPTIONAL { ?citing_omid schema:url ?citing_url . }
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+cito%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fcito%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT+%3Fciting_omid+%3Fciting_publ+%3Fciting_label+WHERE+%7B%0A++%3Fthis_publ+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fthis_publ+dblp%3Aomid+%3Fthis_omid+.%0A++%3Fcite+cito%3AhasCitedEntity+%3Fthis_omid+.%0A++%3Fcite+cito%3AhasCitingEntity+%3Fciting_omid+.++%0A++OPTIONAL+%7B+%3Fciting_publ+dblp%3Aomid+%3Fciting_omid+.%0A++++%3Fciting_publ+rdfs%3Alabel+%3Fciting_label+.%0A+%7D++%0A%7D&exec=true)
-
-Please note that not all citing or cited papers (identified by an OMID) necessarily need to be indexed in dblp, as dblp remains solely focused on core computer science publications.
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+cito%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fcito%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+schema%3A+%3Chttps%3A%2F%2Fschema.org%2F%3E%0ASELECT+%3Fciting_omid+%3Fciting_publ+%3Fciting_label+%3Fciting_url+WHERE+%7B%0A++%3Fthis_publ+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fthis_publ+dblp%3Aomid+%3Fthis_omid+.%0A++%3Fcite+cito%3AhasCitedEntity+%3Fthis_omid+.%0A++%3Fcite+cito%3AhasCitingEntity+%3Fciting_omid+.++%0A++OPTIONAL+%7B+%3Fciting_publ+dblp%3Aomid+%3Fciting_omid+.%0A++++%3Fciting_publ+rdfs%3Alabel+%3Fciting_label+.%0A+%7D%0A++OPTIONAL+%7B+%3Fciting_omid+schema%3Aurl+%3Fciting_url+.+%7D%0A%7D&exec=true)
 
 ## Streams
 
