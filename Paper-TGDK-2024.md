@@ -9,15 +9,25 @@ The following queries are used in the TGDK Paper to create the key statistics ab
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dblp: <https://dblp.org/rdf/schema#>
 PREFIX datacite: <http://purl.org/spar/datacite/>
-SELECT ?type (COUNT(?subject) as ?c) WHERE {
-  VALUES ?type { dblp:Publication dblp:Creator dblp:Signature dblp:VersionRelation datacite:Identifier dblp:Stream} .
-  ?subject rdf:type ?type .
+SELECT ?type ?count (?count/?sum * 100 as ?percentage) WHERE {
+  {
+    SELECT ?type (COUNT(?subject) as ?count) WHERE {
+      VALUES ?type { dblp:Publication dblp:Creator dblp:Signature dblp:VersionRelation datacite:Identifier dblp:Stream} .
+      ?subject rdf:type ?type .
+    }
+    GROUP BY ?type 
+  }
+  {
+    SELECT (COUNT(?subject) as ?sum) WHERE {
+      VALUES ?type { dblp:Publication dblp:Creator dblp:Signature dblp:VersionRelation datacite:Identifier dblp:Stream} .
+      ?subject rdf:type ?type .
+    }
+  }
 }
-GROUP BY ?type 
-ORDER BY DESC(?c)
+ORDER BY DESC(?count)
 ```
 
-[Run this query](https://sparql.dblp.org/?query=PREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0ASELECT+%3Ftype+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++VALUES+%3Ftype+%7B+dblp%3APublication+dblp%3ACreator+dblp%3ASignature+dblp%3AVersionRelation+datacite%3AIdentifier+dblp%3AStream%7D+.%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A%7D%0AGROUP+BY+%3Ftype+%0AORDER+BY+DESC%28%3Fc%29&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0ASELECT+%3Ftype+%3Fcount+%28%3Fcount%2F%3Fsum+%2A+100+as+%3Fpercentage%29+WHERE+%7B%0A++%7B%0A++++SELECT+%3Ftype+%28COUNT%28%3Fsubject%29+as+%3Fcount%29+WHERE+%7B%0A++++++VALUES+%3Ftype+%7B+dblp%3APublication+dblp%3ACreator+dblp%3ASignature+dblp%3AVersionRelation+datacite%3AIdentifier+dblp%3AStream%7D+.%0A++++++%3Fsubject+rdf%3Atype+%3Ftype+.%0A++++%7D%0A++++GROUP+BY+%3Ftype+%0A++%7D%0A++%7B%0A++++SELECT+%28COUNT%28%3Fsubject%29+as+%3Fsum%29+WHERE+%7B%0A++++++VALUES+%3Ftype+%7B+dblp%3APublication+dblp%3ACreator+dblp%3ASignature+dblp%3AVersionRelation+datacite%3AIdentifier+dblp%3AStream%7D+.%0A++++++%3Fsubject+rdf%3Atype+%3Ftype+.%0A++++%7D%0A++%7D%0A%7D%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
 
 ### Count of the publication subtype entities
 
