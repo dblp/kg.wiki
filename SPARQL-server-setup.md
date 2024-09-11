@@ -7,8 +7,8 @@ We provide a step-by-step tutorial on how to run your own SPARQL server on a lin
 
 In order to host your own version of the dataset using qlever, we recommend:
 
-- 16 GB of free RAM
-- 100 GB of free Disk space
+- 32 GB of free RAM
+- 200 GB of free Disk space
 
 This is sufficient to build a qlever index and run the qlever server afterwards.
 
@@ -92,4 +92,4 @@ qlever start
 qlever ui
 ```
 
-Once those services are up, you can access the query UI at [http://localhost:7000](http://localhost:7000) and use the dataset.
+Once those services are up, you can access the query UI at [http://localhost:8176](http://localhost:8176) and use the dataset.
