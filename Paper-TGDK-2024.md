@@ -116,17 +116,29 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dblp: <https://dblp.org/rdf/schema#>
 PREFIX datacite: <http://purl.org/spar/datacite/>
-SELECT ?scheme (COUNT(?subject) as ?c) WHERE {
-  ?subject datacite:usesIdentifierScheme ?scheme .
-  FILTER (?scheme != datacite:dblp-record ) . 
-  FILTER (?scheme != datacite:dblp ) .
-  FILTER (?scheme != datacite:dblp-stream ) .
+SELECT ?scheme ?count (?count/?total*100 as ?percentage) WHERE {
+  {
+    SELECT ?scheme (COUNT(?subject) as ?count) WHERE {
+      ?subject datacite:usesIdentifierScheme ?scheme .
+      FILTER (?scheme != datacite:dblp-record ) . 
+      FILTER (?scheme != datacite:dblp ) .
+      FILTER (?scheme != datacite:dblp-stream ) .
+    }
+    GROUP BY ?scheme
+  }
+  {
+    SELECT (COUNT(?subject) as ?total) WHERE {
+      ?subject datacite:usesIdentifierScheme ?scheme .
+      FILTER (?scheme != datacite:dblp-record ) . 
+      FILTER (?scheme != datacite:dblp ) .
+      FILTER (?scheme != datacite:dblp-stream ) .
+    }
+  }
 }
-GROUP BY ?scheme
-ORDER BY DESC(?c) 
+ORDER BY DESC(?count) 
 ```
 
-[Run this query](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0ASELECT+%3Fscheme+%28COUNT%28%3Fsubject%29+as+%3Fc%29+WHERE+%7B%0A++%3Fsubject+datacite%3AusesIdentifierScheme+%3Fscheme+.%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-record+%29+.+%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp+%29+.%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-stream+%29+.%0A%7D%0AGROUP+BY+%3Fscheme%0AORDER+BY+DESC%28%3Fc%29+&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0ASELECT+%3Fscheme+%3Fcount+%28%3Fcount%2F%3Ftotal%2A100+as+%3Fpercentage%29+WHERE+%7B%0A++%7B%0A++++SELECT+%3Fscheme+%28COUNT%28%3Fsubject%29+as+%3Fcount%29+WHERE+%7B%0A++++++%3Fsubject+datacite%3AusesIdentifierScheme+%3Fscheme+.%0A++++++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-record+%29+.+%0A++++++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp+%29+.%0A++++++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-stream+%29+.%0A++++%7D%0A++++GROUP+BY+%3Fscheme%0A++%7D%0A++%7B%0A++++SELECT+%28COUNT%28%3Fsubject%29+as+%3Ftotal%29+WHERE+%7B%0A++++++%3Fsubject+datacite%3AusesIdentifierScheme+%3Fscheme+.%0A++++++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-record+%29+.+%0A++++++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp+%29+.%0A++++++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-stream+%29+.%0A++++%7D%0A++%7D%0A%7D%0AORDER+BY+DESC%28%3Fcount%29+%0A&exec=true)
 
 ## Example Queries
 
