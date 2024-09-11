@@ -31,7 +31,8 @@ ORDER BY DESC(?count)
 
 ### Count of the publication subtype entities
 
-```sparqlPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+```sparql
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dblp: <https://dblp.org/rdf/schema#>
 SELECT ?type ?count (?count/?total*100 as ?percentage) WHERE {
