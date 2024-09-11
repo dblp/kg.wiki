@@ -9,7 +9,7 @@ The following queries are used in the TGDK Paper to create the key statistics ab
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dblp: <https://dblp.org/rdf/schema#>
 PREFIX datacite: <http://purl.org/spar/datacite/>
-SELECT ?type ?count (?count/?sum * 100 as ?percentage) WHERE {
+SELECT ?type ?count (?count/?total * 100 as ?percentage) WHERE {
   {
     SELECT ?type (COUNT(?subject) as ?count) WHERE {
       VALUES ?type { dblp:Publication dblp:Creator dblp:Signature dblp:VersionRelation datacite:Identifier dblp:Stream} .
@@ -18,7 +18,7 @@ SELECT ?type ?count (?count/?sum * 100 as ?percentage) WHERE {
     GROUP BY ?type 
   }
   {
-    SELECT (COUNT(?subject) as ?sum) WHERE {
+    SELECT (COUNT(?subject) as ?total) WHERE {
       VALUES ?type { dblp:Publication dblp:Creator dblp:Signature dblp:VersionRelation datacite:Identifier dblp:Stream} .
       ?subject rdf:type ?type .
     }
