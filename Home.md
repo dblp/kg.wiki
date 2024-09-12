@@ -9,3 +9,4 @@
 
 * Publications
   * [TGDK paper 2024 additional resources](https://github.com/dblp/kg/wiki/Paper-TGDK-2024)
+  * [dblp blog: Introducing our public SPARQL query service](https://blog.dblp.org/2024/09/09/introducing-our-public-sparql-query-service/)
