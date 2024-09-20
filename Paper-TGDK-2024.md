@@ -222,3 +222,91 @@ ORDER BY DESC(?count_cite)
 ```
 
 [Run this query](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+cito%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fcito%2F%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Fpubl+%28COUNT%28%3Fcite%29+as+%3Fcount_cite%29+%28SAMPLE%28%3Flabel%29+as+%3Fsample_label%29+WHERE+%7B%0A++%3Fpubl+rdf%3Atype+dblp%3APublication+.%0A++%3Fpubl+dblp%3AauthoredBy+%3Fauthor+.%0A++%3Fpubl+rdfs%3Alabel+%3Flabel+.%0A++%3Fauthor+dblp%3AcreatorName+%22Donald+E.+Knuth%22+.%0A++%3Fpubl+dblp%3Aomid+%3Fomid+.%0A++%3Fcite+cito%3AhasCitedEntity+%3Fomid+.%0A%7D%0AGROUP+BY+%3Fpubl%0AORDER+BY+DESC%28%3Fcount_cite%29&exec=true)
+
+## Performance Queries
+
+### All papers published in SIGIR
+
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?paper ?title ?year WHERE {
+  ?paper dblp:title ?title .
+  ?paper dblp:publishedIn "SIGIR" .
+  ?paper dblp:yearOfPublication ?year
+}
+ORDER BY DESC(?year)
+```
+
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpaper+%3Ftitle+%3Fyear+WHERE+%7B%0A++%3Fpaper+dblp%3Atitle+%3Ftitle+.%0A++%3Fpaper+dblp%3ApublishedIn+%22SIGIR%22+.%0A++%3Fpaper+dblp%3AyearOfPublication+%3Fyear%0A%7D%0AORDER+BY+DESC%28%3Fyear%29&exec=true)
+
+### Number of papers by venue
+
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?venue (COUNT(?paper) as ?count) WHERE {
+  ?paper dblp:publishedIn ?venue .
+}
+GROUP BY ?venue
+ORDER BY DESC(?count)
+```
+
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fvenue+%28COUNT%28%3Fpaper%29+as+%3Fcount%29+WHERE+%7B%0A++%3Fpaper+dblp%3ApublishedIn+%3Fvenue+.%0A%7D%0AGROUP+BY+%3Fvenue%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
+
+### Author names matching REGEX
+
+```sparql
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?author ?author_label ?count WHERE {
+  { SELECT ?author ?author_label (COUNT(?paper) as ?count) WHERE {
+    ?paper dblp:authoredBy ?author .
+    ?paper dblp:publishedIn "SIGIR" .
+    ?author rdfs:label ?author_label .
+  } GROUP BY ?author ?author_label }
+  FILTER REGEX(STR(?author_label), "M.*D.*", "i")
+}
+ORDER BY DESC(?count)
+```
+
+[Run this query](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fauthor+%3Fauthor_label+%3Fcount+WHERE+%7B%0A++%7B+SELECT+%3Fauthor+%3Fauthor_label+%28COUNT%28%3Fpaper%29+as+%3Fcount%29+WHERE+%7B%0A++++%3Fpaper+dblp%3AauthoredBy+%3Fauthor+.%0A++++%3Fpaper+dblp%3ApublishedIn+%22SIGIR%22+.%0A++++%3Fauthor+rdfs%3Alabel+%3Fauthor_label+.%0A++%7D+GROUP+BY+%3Fauthor+%3Fauthor_label+%7D%0A++FILTER+REGEX%28STR%28%3Fauthor_label%29%2C+%22M.%2AD.%2A%22%2C+%22i%22%29%0A%7D%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
+
+### All papers in DBLP until 1940 
+
+```sparql
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?title ?author ?author_label ?year WHERE {
+  ?paper dblp:title ?title .
+  ?paper dblp:authoredBy ?author .
+  ?paper dblp:yearOfPublication ?year .
+  ?author rdfs:label ?author_label .
+  FILTER (?year <= "1940"^^xsd:gYear)
+}
+ORDER BY ASC(?year) ASC(?title)
+```
+
+[Run this query](https://sparql.dblp.org/?query=PREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+xsd%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema%23%3E%0ASELECT+%3Ftitle+%3Fauthor+%3Fauthor_label+%3Fyear+WHERE+%7B%0A++%3Fpaper+dblp%3Atitle+%3Ftitle+.%0A++%3Fpaper+dblp%3AauthoredBy+%3Fauthor+.%0A++%3Fpaper+dblp%3AyearOfPublication+%3Fyear+.%0A++%3Fauthor+rdfs%3Alabel+%3Fauthor_label+.%0A++FILTER+%28%3Fyear+%3C%3D+%221940%22%5E%5Exsd%3AgYear%29%0A%7D%0AORDER+BY+ASC%28%3Fyear%29+ASC%28%3Ftitle%29&exec=true)
+
+### All papers with their title
+
+```sparql
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT ?paper ?title WHERE {
+  ?paper dblp:title ?title .
+}
+```
+
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpaper+%3Ftitle+WHERE+%7B%0A++%3Fpaper+dblp%3Atitle+%3Ftitle+.%0A%7D&exec=true)
+
+### All predicates ordered by size
+
+```sparql
+SELECT ?predicate (COUNT(?subject) as ?count) WHERE {
+  ?subject ?predicate ?object
+}
+GROUP BY ?predicate 
+ORDER BY DESC(?count)
+```
+
+[Run this query](https://sparql.dblp.org/?query=SELECT+%3Fpredicate+%28COUNT%28%3Fsubject%29+as+%3Fcount%29+WHERE+%7B%0A++%3Fsubject+%3Fpredicate+%3Fobject%0A%7D%0AGROUP+BY+%3Fpredicate+%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
