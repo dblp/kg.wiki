@@ -189,7 +189,7 @@ SELECT ?author_dblp ?author_name ?num_papers ?location WHERE {
   } GROUP BY ?author_dblp }
   ?author_dblp dblp:primaryCreatorName ?author_name .
   ?author_dblp dblp:wikidata ?person_wd .
-  SERVICE <https://qlever.cs.uni-freiburg.de/api/wikidata> {
+  SERVICE <https://query.wikidata.org/sparql> {
     # ?person_wd wdt:P2456 [] .
     ?person_wd wdt:P19 ?place_of_birth .
     ?place_of_birth wdt:P625 ?location .
@@ -198,7 +198,7 @@ SELECT ?author_dblp ?author_name ?num_papers ?location WHERE {
 ORDER BY DESC(?num_papers)
 ```
 
-[Run this query](https://sparql.dblp.org/?query=PREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fauthor_dblp+%3Fauthor_name+%3Fnum_papers+%3Flocation+WHERE+%7B%0A++%7B+SELECT+%3Fauthor_dblp+%28COUNT%28%3Fpaper%29+AS+%3Fnum_papers%29+WHERE+%7B%0A++++%3Fpaper+dblp%3AauthoredBy+%3Fauthor_dblp+.%0A++++%3Fpaper+dblp%3ApublishedInStream+%3Chttps%3A%2F%2Fdblp.org%2Fstreams%2Fconf%2Fsigir%3E+.%0A++%7D+GROUP+BY+%3Fauthor_dblp+%7D%0A++%3Fauthor_dblp+dblp%3AprimaryCreatorName+%3Fauthor_name+.%0A++%3Fauthor_dblp+dblp%3Awikidata+%3Fperson_wd+.%0A++SERVICE+%3Chttps%3A%2F%2Fqlever.cs.uni-freiburg.de%2Fapi%2Fwikidata%3E+%7B%0A++++%23+%3Fperson_wd+wdt%3AP2456+%5B%5D+.%0A++++%3Fperson_wd+wdt%3AP19+%3Fplace_of_birth+.%0A++++%3Fplace_of_birth+wdt%3AP625+%3Flocation+.%0A++%7D%0A%7D%0AORDER+BY+DESC%28%3Fnum_papers%29&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fauthor_dblp+%3Fauthor_name+%3Fnum_papers+%3Flocation+WHERE+%7B%0A++%7B+SELECT+%3Fauthor_dblp+%28COUNT%28%3Fpaper%29+AS+%3Fnum_papers%29+WHERE+%7B%0A++++%3Fpaper+dblp%3AauthoredBy+%3Fauthor_dblp+.%0A++++%3Fpaper+dblp%3ApublishedInStream+%3Chttps%3A%2F%2Fdblp.org%2Fstreams%2Fconf%2Fsigir%3E+.%0A++%7D+GROUP+BY+%3Fauthor_dblp+%7D%0A++%3Fauthor_dblp+dblp%3AprimaryCreatorName+%3Fauthor_name+.%0A++%3Fauthor_dblp+dblp%3Awikidata+%3Fperson_wd+.%0A++SERVICE+%3Chttps%3A%2F%2Fquery.wikidata.org%2Fsparql%3E+%7B%0A++++%23+%3Fperson_wd+wdt%3AP2456+%5B%5D+.%0A++++%3Fperson_wd+wdt%3AP19+%3Fplace_of_birth+.%0A++++%3Fplace_of_birth+wdt%3AP625+%3Flocation+.%0A++%7D%0A%7D%0AORDER+BY+DESC%28%3Fnum_papers%29&exec=true)
 
 
 
