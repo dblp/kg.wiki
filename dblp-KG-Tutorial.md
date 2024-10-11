@@ -25,7 +25,7 @@ SELECT ?publ ?pred ?object  WHERE {
   ?publ ?pred ?object .  
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Fpred+%3Fobject++WHERE+%7B%0A++%3Fpubl+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fpubl+%3Fpred+%3Fobject+.++%0A%7D&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Fpred+%3Fobject++WHERE+%7B%0A++%3Fpubl+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fpubl+%3Fpred+%3Fobject+.++%0A%7D)
 
 Each publication is also redundantly an entity of a sub-class of `dblp:Publication`, according to the type classification scheme used on the dblp website. These sub-classes can be used when a more fine-grained selection of publications is required:
 
@@ -40,7 +40,7 @@ SELECT ?type (COUNT(?type) AS ?count) WHERE {
 GROUP BY ?type
 ORDER BY DESC(?count)
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Ftype%29+AS+%3Fcount%29+WHERE+%7B%0A++%3Fsubject+rdf%3Atype+dblp%3APublication+.%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A++FILTER%28+%3Ftype+%21%3D+dblp%3APublication+%29%0A%7D%0AGROUP+BY+%3Ftype%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Ftype%29+AS+%3Fcount%29+WHERE+%7B%0A++%3Fsubject+rdf%3Atype+dblp%3APublication+.%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A++FILTER%28+%3Ftype+%21%3D+dblp%3APublication+%29%0A%7D%0AGROUP+BY+%3Ftype%0AORDER+BY+DESC%28%3Fcount%29)
 
 ## Creators
 
@@ -53,7 +53,7 @@ SELECT ?pers ?pred ?object  WHERE {
   ?pers ?pred ?object .  
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpers+%3Fpred+%3Fobject++WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fpers+%3Fpred+%3Fobject+.++%0A%7D&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpers+%3Fpred+%3Fobject++WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fpers+%3Fpred+%3Fobject+.++%0A%7D)
 
 Each creator is also redundantly an entity of a sub-class of `dblp:Creator`. Most of the creator entities in dblp which model normal (human) authors and editors are entities of sub-class `dblp:Person`. If it is known that a given creator stands for a group or a consortium, we use sub-class `dblp:Group`. 
 
@@ -74,7 +74,7 @@ SELECT ?type (COUNT(?type) AS ?count) WHERE {
 GROUP BY ?type
 ORDER BY DESC(?count)
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Ftype%29+AS+%3Fcount%29+WHERE+%7B%0A++%3Fsubject+rdf%3Atype+dblp%3ACreator+.%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A++FILTER%28+%3Ftype+%21%3D+dblp%3ACreator+%29%0A%7D%0AGROUP+BY+%3Ftype%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Ftype%29+AS+%3Fcount%29+WHERE+%7B%0A++%3Fsubject+rdf%3Atype+dblp%3ACreator+.%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A++FILTER%28+%3Ftype+%21%3D+dblp%3ACreator+%29%0A%7D%0AGROUP+BY+%3Ftype%0AORDER+BY+DESC%28%3Fcount%29)
 
 ## Authorship relations
 
@@ -89,7 +89,7 @@ SELECT ?author ?name WHERE {
   ?author rdfs:label ?name .  
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT+%3Fauthor+%3Fname+WHERE+%7B%0A++%3Fpubl+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fpubl+dblp%3AcreatedBy+%3Fauthor+.++%0A++%3Fauthor+rdfs%3Alabel+%3Fname+.++%0A%7D&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT+%3Fauthor+%3Fname+WHERE+%7B%0A++%3Fpubl+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fpubl+dblp%3AcreatedBy+%3Fauthor+.++%0A++%3Fauthor+rdfs%3Alabel+%3Fname+.++%0A%7D)
 
 Conversely, you can retrieve all publications created by a given creator, identified by, say, their ORCID:
 
@@ -103,7 +103,7 @@ SELECT ?publ ?title ?year WHERE {
 }
 ORDER BY DESC(?year)
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Ftitle+%3Fyear+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fpubl+dblp%3AcreatedBy+%3Fpers+.++%0A++%3Fpubl+dblp%3Atitle+%3Ftitle+.++%0A++%3Fpubl+dblp%3AyearOfPublication+%3Fyear+.++%0A%7D%0AORDER+BY+DESC%28%3Fyear%29&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Ftitle+%3Fyear+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fpubl+dblp%3AcreatedBy+%3Fpers+.++%0A++%3Fpubl+dblp%3Atitle+%3Ftitle+.++%0A++%3Fpubl+dblp%3AyearOfPublication+%3Fyear+.++%0A%7D%0AORDER+BY+DESC%28%3Fyear%29)
 
 In dblp, creators may be linked to a publication either in their role as an author, or in their role as an editor. The dblp KG redundantly provides two additional sub-properties of `dblp:createdBy` in order to distinguish between those two roles, if desired, namely `dblp:authoredBy` and `dblp:editedBy`:
 
@@ -116,7 +116,7 @@ SELECT ?publ ?rel ?pers WHERE {
 }
 ORDER BY ?publ ?rel
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Frel+%3Fpers+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++VALUES+%3Frel+%7B+dblp%3AcreatedBy+dblp%3AauthoredBy+dblp%3AeditedBy+%7D%0A++%3Fpubl+%3Frel+%3Fpers+.++%0A%7D%0AORDER+BY+%3Fpubl+%3Frel&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Frel+%3Fpers+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++VALUES+%3Frel+%7B+dblp%3AcreatedBy+dblp%3AauthoredBy+dblp%3AeditedBy+%7D%0A++%3Fpubl+%3Frel+%3Fpers+.++%0A%7D%0AORDER+BY+%3Fpubl+%3Frel)
 
 ## Signatures
 
@@ -133,7 +133,7 @@ SELECT ?publ ?pers ?type WHERE {
 }
 ORDER BY ?publ ?type
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Fpers+%3Ftype+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fsig+dblp%3AsignatureCreator+%3Fpers+.%0A++%3Fsig+dblp%3AsignaturePublication+%3Fpubl+.%0A++%3Fsig+rdf%3Atype+%3Ftype+.+%0A%7D%0AORDER+BY+%3Fpubl+%3Ftype&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Fpers+%3Ftype+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fsig+dblp%3AsignatureCreator+%3Fpers+.%0A++%3Fsig+dblp%3AsignaturePublication+%3Fpubl+.%0A++%3Fsig+rdf%3Atype+%3Ftype+.+%0A%7D%0AORDER+BY+%3Fpubl+%3Ftype)
 
 Besides linking publications and their creators, signature entities may link to an ORCID IRI that has been stated in the publication's metadata using `dblp:signatureOrcid` and provides the relative position of a publication's creator in the complete creator list using `dblp:signatureOrdinal`: 
 
@@ -147,7 +147,7 @@ SELECT ?nr ?name ?orcid WHERE {
   OPTIONAL { ?sig dblp:signatureOrcid ?orcid . }  
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fnr+%3Fname+%3Forcid+WHERE+%7B%0A++%3Fpubl+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fpubl+dblp%3AhasSignature+%3Fsig+.%0A++%3Fsig+dblp%3AsignatureOrdinal+%3Fnr+.%0A++%3Fsig+dblp%3AsignatureDblpName+%3Fname+.%0A++OPTIONAL+%7B+%3Fsig+dblp%3AsignatureOrcid+%3Forcid+.+%7D++%0A%7D&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fnr+%3Fname+%3Forcid+WHERE+%7B%0A++%3Fpubl+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fpubl+dblp%3AhasSignature+%3Fsig+.%0A++%3Fsig+dblp%3AsignatureOrdinal+%3Fnr+.%0A++%3Fsig+dblp%3AsignatureDblpName+%3Fname+.%0A++OPTIONAL+%7B+%3Fsig+dblp%3AsignatureOrcid+%3Forcid+.+%7D++%0A%7D)
 
 In future iterations of the dblp KG, we aim to provide additional context via the signature entities, such as the affiliation information provided in the publication.
 
@@ -167,7 +167,7 @@ SELECT ?citation ?citing_omid ?cited_omid ?citation_date ?citation_timespan WHER
   OPTIONAL { ?citation cito:hasCitationTimeSpan ?citation_timespan . } 
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+cito%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fcito%2F%3E%0ASELECT+%3Fcitation+%3Fciting_omid+%3Fcited_omid+%3Fcitation_date+%3Fcitation_timespan+WHERE+%7B%0A++BIND%28%3Chttps%3A%2F%2Fw3id.org%2Foc%2Findex%2Fci%2F06503267503-06703780559%3E+as+%3Fcitation%29%0A++%3Fcitation+cito%3AhasCitingEntity+%3Fciting_omid+.%0A++%3Fcitation+cito%3AhasCitedEntity+%3Fcited_omid+.%0A++OPTIONAL+%7B+%3Fcitation+cito%3AhasCitationCreationDate+%3Fcitation_date+.+%7D%0A++OPTIONAL+%7B+%3Fcitation+cito%3AhasCitationTimeSpan+%3Fcitation_timespan+.+%7D+%0A%7D&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+cito%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fcito%2F%3E%0ASELECT+%3Fcitation+%3Fciting_omid+%3Fcited_omid+%3Fcitation_date+%3Fcitation_timespan+WHERE+%7B%0A++BIND%28%3Chttps%3A%2F%2Fw3id.org%2Foc%2Findex%2Fci%2F06503267503-06703780559%3E+as+%3Fcitation%29%0A++%3Fcitation+cito%3AhasCitingEntity+%3Fciting_omid+.%0A++%3Fcitation+cito%3AhasCitedEntity+%3Fcited_omid+.%0A++OPTIONAL+%7B+%3Fcitation+cito%3AhasCitationCreationDate+%3Fcitation_date+.+%7D%0A++OPTIONAL+%7B+%3Fcitation+cito%3AhasCitationTimeSpan+%3Fcitation_timespan+.+%7D+%0A%7D)
 
 To allow for combined queries of dblp metadata and OpenCitations citation data, we link dblp publications to their OMID. You can obtain a full mapping from our SPARQL query service by means of the `dblp:omid` property:
 
@@ -179,7 +179,7 @@ SELECT * WHERE {
   OPTIONAL { ?omid schema:url ?url . }
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+schema%3A+%3Chttps%3A%2F%2Fschema.org%2F%3E%0ASELECT+%2A+WHERE+%7B%0A++%3Fdblp+dblp%3Aomid+%3Fomid+.%0A++OPTIONAL+%7B+%3Fomid+schema%3Aurl+%3Furl+.+%7D%0A%7D&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+schema%3A+%3Chttps%3A%2F%2Fschema.org%2F%3E%0ASELECT+%2A+WHERE+%7B%0A++%3Fdblp+dblp%3Aomid+%3Fomid+.%0A++OPTIONAL+%7B+%3Fomid+schema%3Aurl+%3Furl+.+%7D%0A%7D)
 
 Please note that not all citing or cited papers (identified by an OMID) necessarily need to be indexed in dblp, as dblp remains solely focused on core computer science publications. Whenever possible, however, we try to specify an outgoing URL to the document using the `schema:url` property.
 
@@ -202,7 +202,7 @@ SELECT ?citing_omid ?citing_publ ?citing_label ?citing_url WHERE {
   OPTIONAL { ?citing_omid schema:url ?citing_url . }
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+cito%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fcito%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+schema%3A+%3Chttps%3A%2F%2Fschema.org%2F%3E%0ASELECT+%3Fciting_omid+%3Fciting_publ+%3Fciting_label+%3Fciting_url+WHERE+%7B%0A++%3Fthis_publ+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fthis_publ+dblp%3Aomid+%3Fthis_omid+.%0A++%3Fcite+cito%3AhasCitedEntity+%3Fthis_omid+.%0A++%3Fcite+cito%3AhasCitingEntity+%3Fciting_omid+.++%0A++OPTIONAL+%7B+%3Fciting_publ+dblp%3Aomid+%3Fciting_omid+.%0A++++%3Fciting_publ+rdfs%3Alabel+%3Fciting_label+.%0A+%7D%0A++OPTIONAL+%7B+%3Fciting_omid+schema%3Aurl+%3Fciting_url+.+%7D%0A%7D&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+cito%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fcito%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+schema%3A+%3Chttps%3A%2F%2Fschema.org%2F%3E%0ASELECT+%3Fciting_omid+%3Fciting_publ+%3Fciting_label+%3Fciting_url+WHERE+%7B%0A++%3Fthis_publ+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fthis_publ+dblp%3Aomid+%3Fthis_omid+.%0A++%3Fcite+cito%3AhasCitedEntity+%3Fthis_omid+.%0A++%3Fcite+cito%3AhasCitingEntity+%3Fciting_omid+.++%0A++OPTIONAL+%7B+%3Fciting_publ+dblp%3Aomid+%3Fciting_omid+.%0A++++%3Fciting_publ+rdfs%3Alabel+%3Fciting_label+.%0A+%7D%0A++OPTIONAL+%7B+%3Fciting_omid+schema%3Aurl+%3Fciting_url+.+%7D%0A%7D)
 
 ## Streams
 
@@ -215,7 +215,7 @@ SELECT ?stream ?pred ?object WHERE {
   ?stream ?pred ?object .  
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fstream+%3Fpred+%3Fobject+WHERE+%7B%0A++%3Fstream+dblp%3Awikidata+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2FQ6053150%3E+.%0A++%3Fstream+%3Fpred+%3Fobject+.++%0A%7D%0A&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fstream+%3Fpred+%3Fobject+WHERE+%7B%0A++%3Fstream+dblp%3Awikidata+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2FQ6053150%3E+.%0A++%3Fstream+%3Fpred+%3Fobject+.++%0A%7D%0A)
 
 Each stream is also redundantly an entity of a sub-class of `dblp:Stream`. Specifically, `dblp:Journal` models periodically published journals, `dblp:Conference` models conference or workshop series, and `dblp:Series` models series of published volumes like monograph series and proceedings series. Only very recently, we expanded the dblp data model to also include the fourth, new sub-class `dblp:Repository` for sources of research data and artifacts. These sub-classes can be used when a selection of, say, "only journals" or "only conferences" is desired:
 
@@ -230,7 +230,7 @@ SELECT ?type (COUNT(?type) AS ?count) WHERE {
 GROUP BY ?type
 ORDER BY DESC(?count)
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Ftype%29+AS+%3Fcount%29+WHERE+%7B%0A++%3Fsubject+rdf%3Atype+dblp%3AStream+.%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A++FILTER%28+%3Ftype+%21%3D+dblp%3AStream+%29%0A%7D%0AGROUP+BY+%3Ftype%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Ftype+%28COUNT%28%3Ftype%29+AS+%3Fcount%29+WHERE+%7B%0A++%3Fsubject+rdf%3Atype+dblp%3AStream+.%0A++%3Fsubject+rdf%3Atype+%3Ftype+.%0A++FILTER%28+%3Ftype+%21%3D+dblp%3AStream+%29%0A%7D%0AGROUP+BY+%3Ftype%0AORDER+BY+DESC%28%3Fcount%29)
 
 Publications are linked to the streams they appeared in using the property `dblp:publishedInStream`. A single publication might be linked to multiple streams in that way. For example, a conference paper might be linked to both the stream of its conference event series as well as the stream of the book series that publishes the conference proceedings. As another example, a paper might be published in a joint proceedings volume of two or more conference series and, hence, be linked to two conference streams, as the following query shows:
 
@@ -241,7 +241,7 @@ SELECT ?publ ?stream  WHERE {
   ?publ dblp:publishedInStream ?stream .  
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Fstream++WHERE+%7B%0A++%3Fpubl+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fpubl+dblp%3ApublishedInStream+%3Fstream+.++%0A%7D&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Fstream++WHERE+%7B%0A++%3Fpubl+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fpubl+dblp%3ApublishedInStream+%3Fstream+.++%0A%7D)
 
 ## Stream relations
 
@@ -254,7 +254,7 @@ SELECT ?stream ?other_stream WHERE {
   ?stream dblp:relatedStream ?other_stream .  
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fstream+%3Fother_stream+WHERE+%7B%0A++%3Fstream+dblp%3Awikidata+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2FQ6053150%3E+.%0A++%3Fstream+dblp%3ArelatedStream+%3Fother_stream+.++%0A%7D&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fstream+%3Fother_stream+WHERE+%7B%0A++%3Fstream+dblp%3Awikidata+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2FQ6053150%3E+.%0A++%3Fstream+dblp%3ArelatedStream+%3Fother_stream+.++%0A%7D)
 
 Again, we redundantly use sub-properties of `dblp:relatedStream` to model hierarchical relations (`dblp:subStream` and `dblp:superStream`) in cases of streams that take place or are published as part of another stream, and temporal relations (`dblp:predeccessorStream` and `dblp:successorStream`) in cases where streams merge with or are replaced by another stream:
 
@@ -269,7 +269,7 @@ SELECT ?relation (COUNT(?relation) AS ?count) WHERE {
 GROUP BY ?relation
 ORDER BY DESC(?count)
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Frelation+%28COUNT%28%3Frelation%29+AS+%3Fcount%29+WHERE+%7B%0A++VALUES+%3Frelation+%7B+dblp%3AsubStream+dblp%3AsuperStream+dblp%3ApredeccessorStream+dblp%3AsuccessorStream+%7D+.%0A++%3Fsubject+rdf%3Atype+dblp%3AStream+.%0A++%3Fsubject+%3Frelation+%3Fobject+.%0A%7D%0AGROUP+BY+%3Frelation%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Frelation+%28COUNT%28%3Frelation%29+AS+%3Fcount%29+WHERE+%7B%0A++VALUES+%3Frelation+%7B+dblp%3AsubStream+dblp%3AsuperStream+dblp%3ApredeccessorStream+dblp%3AsuccessorStream+%7D+.%0A++%3Fsubject+rdf%3Atype+dblp%3AStream+.%0A++%3Fsubject+%3Frelation+%3Fobject+.%0A%7D%0AGROUP+BY+%3Frelation%0AORDER+BY+DESC%28%3Fcount%29)
 
 Note that if the relation between two streams is unspecified, then only the `dblp:relatedStream` property is used.
 
@@ -287,7 +287,7 @@ SELECT ?scheme (COUNT(DISTINCT ?id) as ?count) WHERE {
 GROUP BY ?scheme
 ORDER BY DESC(?count)
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0ASELECT+%3Fscheme+%28COUNT%28DISTINCT+%3Fid%29+as+%3Fcount%29+WHERE+%7B%0A++%3Fitem+datacite%3AhasIdentifier+%3Fid+.%0A++%3Fid+datacite%3AusesIdentifierScheme+%3Fscheme+.%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-record+%26%26+%3Fscheme+%21%3D+datacite%3Adblp%29%0A%7D%0AGROUP+BY+%3Fscheme%0AORDER+BY+DESC%28%3Fcount%29&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0ASELECT+%3Fscheme+%28COUNT%28DISTINCT+%3Fid%29+as+%3Fcount%29+WHERE+%7B%0A++%3Fitem+datacite%3AhasIdentifier+%3Fid+.%0A++%3Fid+datacite%3AusesIdentifierScheme+%3Fscheme+.%0A++FILTER+%28%3Fscheme+%21%3D+datacite%3Adblp-record+%26%26+%3Fscheme+%21%3D+datacite%3Adblp%29%0A%7D%0AGROUP+BY+%3Fscheme%0AORDER+BY+DESC%28%3Fcount%29)
 
 Please be aware that -- other than the convenience properties like `dblp:doi` or `dblp:orcid`, which directly link to IRIs representing their ID -- the `datacite:Identifier` entities link to string literals that specify the identifier:
 
@@ -304,7 +304,7 @@ SELECT ?id_type ?id_scheme ?id_value  WHERE {
   ?id litre:hasLiteralValue ?id_value .
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0APREFIX+litre%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fliteral%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Fid_type+%3Fid_scheme+%3Fid_value++WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fpers+datacite%3AhasIdentifier+%3Fid+.%0A++%3Fid+rdf%3Atype+%3Fid_type+.%0A++%3Fid+datacite%3AusesIdentifierScheme+%3Fid_scheme+.%0A++%3Fid+litre%3AhasLiteralValue+%3Fid_value+.%0A%7D&exec=true)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0APREFIX+litre%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fliteral%2F%3E%0APREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0ASELECT+%3Fid_type+%3Fid_scheme+%3Fid_value++WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fpers+datacite%3AhasIdentifier+%3Fid+.%0A++%3Fid+rdf%3Atype+%3Fid_type+.%0A++%3Fid+datacite%3AusesIdentifierScheme+%3Fid_scheme+.%0A++%3Fid+litre%3AhasLiteralValue+%3Fid_value+.%0A%7D)
 
 <!-- defer version relations to later when more records are available? ~~MRA
 
@@ -313,7 +313,7 @@ SELECT ?id_type ?id_scheme ?id_value  WHERE {
 ```sparql
 
 ```
-[Run this query](&exec=true)
+[Run this query]()
 -->
 
 ## Further reading
