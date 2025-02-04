@@ -27,6 +27,16 @@ SELECT ?publ ?pred ?object  WHERE {
 ```
 [Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpubl+%3Fpred+%3Fobject++WHERE+%7B%0A++%3Fpubl+dblp%3Adoi+%3Chttps%3A%2F%2Fdoi.org%2F10.1007%2F978-3-540-76298-0_52%3E+.%0A++%3Fpubl+%3Fpred+%3Fobject+.++%0A%7D)
 
+**&#9888; An important note on DOIs in the dblp KG:** dblp is _not_ a DOI registry. That is, we do not have universal knowledge of all DOIs registered at crossref.org, datacite.org, or any other registry. Instead, we only have knowledge the DOIs that have been communicated as part of the metadata packages from the publishers or otherwise derived from the web. Statements like `?publ dblp:doi ?doi_iri` do only exist for DOIs that are explicitly stored in the dblp dataset. In the absence of a DOI in dblp, you may of course always use the internal dblp key IRI to identify a publication in dblp:
+
+```sparql
+SELECT ?publ ?pred ?object  WHERE {
+  BIND( <https://dblp.org/rec/conf/semweb/AuerBKLCI07> as ?publ )
+  ?publ ?pred ?object .  
+}
+```
+[Run this query](https://sparql.dblp.org/?query=SELECT+%3Fpubl+%3Fpred+%3Fobject++WHERE+%7B%0A++BIND%28+%3Chttps%3A%2F%2Fdblp.org%2Frec%2Fconf%2Fsemweb%2FAuerBKLCI07%3E+as+%3Fpubl+%29%0A++%3Fpubl+%3Fpred+%3Fobject+.++%0A%7D)
+
 Each publication is also redundantly an entity of a sub-class of `dblp:Publication`, according to the type classification scheme used on the dblp website. These sub-classes can be used when a more fine-grained selection of publications is required:
 
 ```sparql
@@ -48,12 +58,22 @@ The authors and editors of publications in the dblp KG are realized as entities 
 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
-SELECT ?pers ?pred ?object  WHERE {
+SELECT ?pers ?pred ?object WHERE {
   ?pers dblp:orcid <https://orcid.org/0000-0003-2367-0237> .
-  ?pers ?pred ?object .  
+  ?pers ?pred ?object .
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpers+%3Fpred+%3Fobject++WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fpers+%3Fpred+%3Fobject+.++%0A%7D)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0ASELECT+%3Fpers+%3Fpred+%3Fobject+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fpers+%3Fpred+%3Fobject+.%0A%7D)
+
+**&#9888; An important note on ORCIDs in the dblp KG:** dblp is _not_ an ORCID registry. That is, we do not have universal knowledge of all ORCIDs registered at orcid.org. Instead, for persons in dblp, we only have knowledge of the ORCIDs that have been explicitly researched, verified and manually annotated to the `dblp:Creator` entity by the dblp editorial team. Hence, statements like `?pers dblp:orcid ?orcid_iri` do only exist for ORCIDs that are explicitly stored in that person's dblp person record. In the absence of a personalized ORCID entry, you may of course always use the internal dblp PID IRI to identify a creator in dblp:
+
+```sparql
+SELECT ?pers ?pred ?object WHERE {
+  BIND( <https://dblp.org/pid/b/ChristianBizer> as ?pers )
+  ?pers ?pred ?object .
+}
+```
+[Run this query](https://sparql.dblp.org/?query=SELECT+%3Fpers+%3Fpred+%3Fobject+WHERE+%7B%0A++BIND%28+%3Chttps%3A%2F%2Fdblp.org%2Fpid%2Fb%2FChristianBizer%3E+as+%3Fpers+%29%0A++%3Fpers+%3Fpred+%3Fobject+.%0A%7D)
 
 Each creator is also redundantly an entity of a sub-class of `dblp:Creator`. Most of the creator entities in dblp which model normal (human) authors and editors are entities of sub-class `dblp:Person`. If it is known that a given creator stands for a group or a consortium, we use sub-class `dblp:Group`. 
 
