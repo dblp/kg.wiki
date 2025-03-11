@@ -6,13 +6,13 @@ to see addressed, please let us know via dblp(at)dagstuhl.de. Thank you very muc
 * currently no entity modelling is implemented (but planned) for
   - affiliations
   - publishers
-  - conference/workshop events (the 'actual meeting' as opposed to the 'proceedings')
+  - conference/workshop events ('the actual meeting' as opposed to 'the proceedings')
   - table of contents (i.e., volumes and issues)
 
-* no modelling planned, since no such data is available in dblp:
+* no modelling is planned (since no such data is available in dblp) for:
   - first/last/middle/etc name part breakdown
-  - person bio data (such as birth dates, nationality, gender, etc;
-    we link to wikidata.org, so such information might be available there)
+  - person bio data (such as birth dates, nationality, gender, etc);
+    we link to wikidata.org, so such information might be available there
   - email addresses or contact information beside academic homepages
   - language of dblp:title or full-texts, etc
   - distinction between sub-types of `dblp:Inproceedings`, like poster or full-paper
@@ -21,14 +21,14 @@ to see addressed, please let us know via dblp(at)dagstuhl.de. Thank you very muc
     habilitation, etc
   - no author/editor information is available for dblp:Withdrawn items
 
-* currently no cites/cited-by links available in dblp; such information can be
+* no cites/cited-by links will be available in dblp; such information can be
   obtained from OpenCitations.net using the `dblp:omid` links we provide
 
 * `dblp:monthOfPublication` information is only very, very rarely available
 
 * some metadata of `dblp:Inproceedings` and `dblp:Incollection`, like ISBN of
-  containing book, containing series, etc is currently not available at
-  publication level (needs to be accessed via `dblp:publishedAsPartOf`)
+  containing book, containing series, publisher, etc is currently not available
+  at publication level (needs to be accessed via `dblp:publishedAsPartOf`)
 
 * some metadata of `dblp:Article` like ISSN is currently not available at
   publication level (needs to be accessed via `dblp:publishedInStream`)
