@@ -10,7 +10,7 @@ Be bold! Even if your query is too demanding for our server to compute a result,
 
 We cannot provide a general tutorial on the SPARQL query language here, but we refer the reader to the following resources to get started:
 
-* https://de.slideshare.net/slideshow/sparql-cheat-sheet/1589776
+* https://www.slideshare.net/slideshow/sparql-cheat-sheet/1589776
 * https://www.wikidata.org/wiki/Wikidata:SPARQL_tutorial
 * https://jena.apache.org/tutorials/sparql.html
 
