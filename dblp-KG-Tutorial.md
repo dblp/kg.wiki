@@ -194,12 +194,12 @@ To allow for combined queries of dblp metadata and OpenCitations citation data, 
 ```sparql
 PREFIX dblp: <https://dblp.org/rdf/schema#>
 PREFIX schema: <https://schema.org/>
-SELECT * WHERE {
+SELECT ?dblp ?omid ?url WHERE {
   ?dblp dblp:omid ?omid .
   OPTIONAL { ?omid schema:url ?url . }
 }
 ```
-[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+schema%3A+%3Chttps%3A%2F%2Fschema.org%2F%3E%0ASELECT+%2A+WHERE+%7B%0A++%3Fdblp+dblp%3Aomid+%3Fomid+.%0A++OPTIONAL+%7B+%3Fomid+schema%3Aurl+%3Furl+.+%7D%0A%7D)
+[Run this query](https://sparql.dblp.org/?query=PREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+schema%3A+%3Chttps%3A%2F%2Fschema.org%2F%3E%0ASELECT+%3Fdblp+%3Fomid+%3Furl+WHERE+%7B%0A++%3Fdblp+dblp%3Aomid+%3Fomid+.%0A++OPTIONAL+%7B+%3Fomid+schema%3Aurl+%3Furl+.+%7D%0A%7D)
 
 Please note that not all citing or cited papers (identified by an OMID) necessarily need to be indexed in dblp, as dblp remains solely focused on core computer science publications. Whenever possible, however, we try to specify an outgoing URL to the document using the `schema:url` property.
 
@@ -335,6 +335,65 @@ SELECT ?id_type ?id_scheme ?id_value  WHERE {
 ```
 [Run this query]()
 -->
+
+## Federated queries
+
+While the dblp KG contains a rich set of bibliographic data, the full potential of linked semantic data is unleashed when it is combined with external data sources. Using SPARQL's `SERVICE` keyword, you can run federated queries that augments the information from the dblp KG with live data from remote endpoints like Wikidata, OpenAlex, or OpenAIRE.
+
+**⚠ An important note about endpoint performance:** Federated queries depend on network communication between our server and the remote endpoint. This increases the risk of complicated queries timing out and yielding no results. To prevent this, aim to create your query such that the dataset with smaller, more specific results filters the broader dataset. This will lead to smaller intermediate result sets and increase your chances of a successful federated query.
+
+### Example: Wikidata
+
+For convenience, dblp entities are linked directly to corresponding Wikidata entitiess via the `dblp:wikidata` property whenever they are known to the editorial team. Vice versa, Wikidata links to dblp IDs using multiple properties, in particular:
+* [property `wdt:P2456`](https://www.wikidata.org/wiki/Property:P2456) for dblp author IDs
+* [property `wdt:P8978`](https://www.wikidata.org/wiki/Property:P8978) for dblp publication IDs
+* [property `wdt:P8926`](https://www.wikidata.org/wiki/Property:P8926) for dblp venue IDs
+
+The following query fetched the country of birth and the birth year from the live Wikidata endpoint.
+
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?pers ?name ?country_of_birth ?birth_year WHERE {
+  ?pers dblp:orcid <https://orcid.org/0000-0003-2367-0237> .
+  ?pers rdfs:label ?name .
+  ?pers dblp:wikidata ?wikidata_iri .
+  SERVICE <https://qlever.dev/api/wikidata> {
+    ?wikidata_iri wdt:P19/wdt:P17 ?country_iri .
+    ?country_iri rdfs:label ?country_of_birth .
+    FILTER (LANG(?country_of_birth) = "en")
+    ?wikidata_iri wdt:P569 ?birth_date .
+    BIND (YEAR(?birth_date) AS ?birth_year)
+  }
+}
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+rdf%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%3E%0APREFIX+dblp%3A+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0APREFIX+xsd%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema%23%3E%0ASELECT+%3Fpers+%3Fname+%3Fcountry_of_birth+%3Fbirth_year+WHERE+%7B%0A++%3Fpers+dblp%3Aorcid+%3Chttps%3A%2F%2Forcid.org%2F0000-0003-2367-0237%3E+.%0A++%3Fpers+rdfs%3Alabel+%3Fname+.%0A++%3Fpers+dblp%3Awikidata+%3Fwikidata_iri+.%0A++SERVICE+%3Chttps%3A%2F%2Fqlever.dev%2Fapi%2Fwikidata%3E+%7B%0A++++%3Fwikidata_iri+wdt%3AP19%2Fwdt%3AP17+%3Fcountry_iri+.%0A++++%3Fcountry_iri+rdfs%3Alabel+%3Fcountry_of_birth+.%0A++++FILTER+%28LANG%28%3Fcountry_of_birth%29+%3D+%22en%22%29%0A++++%3Fwikidata_iri+wdt%3AP569+%3Fbirth_date+.%0A++++BIND+%28YEAR%28%3Fbirth_date%29+AS+%3Fbirth_year%29%0A++%7D%0A%7D)
+
+You can also use federated queries to compile statistics about the information in dblp. For example, the query below shows the most frequent (known) countries of birth of creators listed in dblp. Note that the validity of these statistics may be heavily skewed and depends on the availability of biographical data in Wikidata as well as the existence of an interlinkage between dblp and Wikidata. Currently, both are still assumed to be quite incomplete.
+
+```sparql
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX litre: <http://purl.org/spar/literal/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?country_of_birth (COUNT(DISTINCT ?pers) AS ?count) WHERE {
+  ?pers datacite:hasIdentifier ?id .
+  ?id datacite:usesIdentifierScheme datacite:dblp .
+  ?id litre:hasLiteralValue ?pid .
+  SERVICE <https://qlever.dev/api/wikidata> {
+    ?pers_q wdt:P2456 ?pid .
+    ?pers_q wdt:P19/wdt:P17/rdfs:label ?country_of_birth .
+    FILTER (LANG(?country_of_birth) = "en") .
+  }
+}
+GROUP BY ?country_of_birth
+ORDER BY DESC(?count)
+LIMIT 10
+```
+[Run this query](https://sparql.dblp.org/?query=PREFIX+datacite%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fdatacite%2F%3E%0APREFIX+litre%3A+%3Chttp%3A%2F%2Fpurl.org%2Fspar%2Fliteral%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX+wdt%3A+%3Chttp%3A%2F%2Fwww.wikidata.org%2Fprop%2Fdirect%2F%3E%0ASELECT+%3Fcountry_of_birth+%28COUNT%28DISTINCT+%3Fpers%29+AS+%3Fcount%29+WHERE+%7B%0A++%3Fpers+datacite%3AhasIdentifier+%3Fid+.%0A++%3Fid+datacite%3AusesIdentifierScheme+datacite%3Adblp+.%0A++%3Fid+litre%3AhasLiteralValue+%3Fpid+.%0A++SERVICE+%3Chttps%3A%2F%2Fqlever.dev%2Fapi%2Fwikidata%3E+%7B%0A++++%3Fpers_q+wdt%3AP2456+%3Fpid+.%0A++++%3Fpers_q+wdt%3AP19%2Fwdt%3AP17%2Frdfs%3Alabel+%3Fcountry_of_birth+.%0A++++FILTER+%28LANG%28%3Fcountry_of_birth%29+%3D+%22en%22%29+.%0A++%7D%0A%7D%0AGROUP+BY+%3Fcountry_of_birth%0AORDER+BY+DESC%28%3Fcount%29%0ALIMIT+10)
 
 ## Further reading
 
