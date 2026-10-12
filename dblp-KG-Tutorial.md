@@ -13,6 +13,9 @@ We cannot provide a general tutorial on the SPARQL query language here, but we r
 * https://www.slideshare.net/slideshow/sparql-cheat-sheet/1589776
 * https://www.wikidata.org/wiki/Wikidata:SPARQL_tutorial
 * https://jena.apache.org/tutorials/sparql.html
+* https://sparql.dev/
+* https://graphdb.ontotext.com/documentation/11.5/sparql.html
+* https://www.w3.org/TR/sparql11-query/
 
 ## Publications
 
